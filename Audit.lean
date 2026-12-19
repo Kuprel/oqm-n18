@@ -1,5 +1,14 @@
 import N18
 
+#check N18.three_fifths
+#check N18.three_fifths_projective
+#check N18.question_iff_below_three_fifths
+#check N18.not_question_iff_three_fifths_witness
+#print axioms N18.three_fifths
+#print axioms N18.three_fifths_projective
+#print axioms N18.question_iff_below_three_fifths
+#print axioms N18.not_question_iff_three_fifths_witness
+
 #print N18.Question
 #check N18.maximally_entangled_projective
 #check N18.simulation

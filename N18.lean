@@ -1,4 +1,5 @@
 import N18.CertifiedRange
+import N18.Coupled.Result
 import N18.CrossOffers
 import N18.Cuts
 import N18.Extension.Result
