@@ -1,6 +1,6 @@
 # One bit for partially entangled qubit pairs
 
-[Proof guide](PROOF.md) · [Main theorem](N18/Extension/Result.lean#L31) · [Submission #163](https://github.com/jpbruneton/open_quantum_problems/issues/163)
+[Paper](output/pdf/N18.pdf) · [LaTeX](N18.tex) · [Proof guide](PROOF.md) · [Main theorem](N18/Extension/Result.lean#L31) · [Verification log](output/verification.txt) · [Submission #163](https://github.com/jpbruneton/open_quantum_problems/issues/163)
 
 **Partial progress on [Open Quantum Problems N18](https://openquantumproblems.com/p/N18).** For every **5/8 ≤ p < 1**, shared randomness and at most one bit from Alice to Bob per trial suffice to reproduce exactly the joint outcomes of all local finite-outcome projective measurements on
 
@@ -24,20 +24,26 @@ Write $c=2p-1$. In the finite-setting proof, Alice chooses between two random ta
 
 [`N18.five_eighths`](N18/Extension/Result.lean#L16) combines the three arguments for spin measurements. [`N18.five_eighths_projective`](N18/Extension/Result.lean#L31) then covers all finite-outcome projective settings.
 
-## Checking this proof revision
+## Reproduce the checks
 
-This revision contains the Lean proof and the guide for 5/8. The typeset paper, manuscript checks and verification record in this particular tree still belong to the [13/20 revision](https://github.com/Kuprel/oqm-n18/tree/2f28f6d32407a5736b90f9cd7b8f97cc1f214a0a). See the [complete release](https://github.com/Kuprel/oqm-n18) for the paper with links back to this source.
+With Python 3.9 or newer, the following command uses only the standard library. It compares the main statements, source links, worked example and certificate table in the manuscript with Lean. It then calls the arithmetic checkers for the [seven earlier intervals](check_intervals.py) and the [four new intervals](check_extension.py).
 
-With Elan and Python 3.9 or newer installed, run the following commands from the repository root. Lean and Mathlib are pinned to v4.33.0.
+```sh
+python3 -B check_paper.py
+```
+
+Expect 68 source references, eleven intervals, 104 interior knots and 3,086 endpoint rows. The continuous estimates and the passage from finite scores to all settings are proved in Lean.
+
+With Elan installed, run the following commands from the repository root. Lean and Mathlib are pinned to v4.33.0.
 
 ```sh
 lake exe cache get
 ./verify.sh
-python3 -B check_intervals.py
-python3 -B check_extension.py
 ```
 
-The two Python programs use integer arithmetic to check all eleven intervals. The Lean proof covers the arithmetic, the continuous estimates and the passage from finite scores to all settings.
+The [script](verify.sh) builds the library, [audits axiom dependencies](Audit.lean), replays all 138 modules in the Lean kernel and runs [finite score tests](n18.py). The audit covers 3,419 declarations, including 2,647 theorems. It allows only `propext`, `Classical.choice` and `Quot.sound`. The integer certificates take time to check, particularly the last two intervals. [The log](output/verification.txt) records the results.
+
+To compare the checked-in PDF with a fresh build, install Tectonic and uv and run `uv run render.py --check`. This checks the typeset text, page sizes, drawing commands and links to Lean. The PDF links use the [fixed proof revision](https://github.com/Kuprel/oqm-n18/tree/a31927b3911eddca0e355c0870b3f7afa9a2700b). The revised paper and its build scripts were committed after that revision.
 
 ## Credits
 

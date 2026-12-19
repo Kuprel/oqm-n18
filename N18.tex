@@ -7,7 +7,7 @@
 \definecolor{slate}{HTML}{405A68}
 \definecolor{rulegrey}{HTML}{A5BFBC}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdfauthor={Brett Kuprel},pdftitle={One bit for partially entangled qubit pairs from p = 13/20}}
+  pdfauthor={Brett Kuprel},pdftitle={One bit for partially entangled qubit pairs from p = 5/8}}
 \pagestyle{empty}
 \linespread{1.05}
 \setlength{\parindent}{0pt}
@@ -20,11 +20,12 @@
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\proofs}[1]{\par\vfill{\color{rulegrey}\hrule height .5pt}\vspace{3pt}%
   {\footnotesize\color{slate}\raggedright\lead{Lean}\enspace #1\par}}
-\newcommand{\src}[3]{\href{https://github.com/Kuprel/oqm-n18/blob/9082cf3fa4d707a97e18838f02d927606045b373/N18/#1.lean\#L#2}{\lean{#3}}}
+\newcommand{\src}[3]{\href{https://github.com/Kuprel/oqm-n18/blob/a31927b3911eddca0e355c0870b3f7afa9a2700b/N18/#1.lean\#L#2}{\lean{#3}}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\pp}[1]{\left[#1\right]_+}
 \newcommand{\striprow}[4]{#1 & $#2$ & #3 & #4\\}
+\newcommand{\bandrow}[4]{E#1 & $#2$ & #3 & #4\\}
 \begin{document}
 \color{ink}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
@@ -32,9 +33,9 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{3pt}
 \titleline{One bit for partially entangled qubit pairs}
-{\sffamily\bfseries\fontsize{14}{18}\selectfont Exact simulation of projective measurements from \(p=13/20\)\par}
+{\sffamily\bfseries\fontsize{14}{18}\selectfont Exact simulation of projective measurements from \(p=5/8\)\par}
 {\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad
-\href{https://openquantumproblems.com/p/N18}{Open Quantum Problems N18}\quad$\cdot$\quad 18 December 2026\par}
+\href{https://openquantumproblems.com/p/N18}{Open Quantum Problems N18}\quad$\cdot$\quad Revised 19 December 2026\par}
 
 Consider the joint outcomes of two local quantum measurements on the pure state
 \[
@@ -43,7 +44,7 @@ Consider the joint outcomes of two local quantum measurements on the pure state
 \]
 Each observer chooses a finite projective measurement on one qubit. They may share a random seed sampled before the settings are given. Alice may send Bob one bit.
 
-\slab{\lead{Theorem.} For every \(13/20\le p<1\), one bit suffices. For each fixed \(p\) there is a single probability law for the seed and a single protocol reproducing the Born probabilities for every pair of local projective settings, with arbitrary finite outcome sets.}
+\slab{\lead{Theorem.} For every \(5/8\le p<1\), one bit suffices. For each fixed \(p\) there is a single probability law for the seed and a single protocol reproducing the Born probabilities for every pair of local projective settings, with arbitrary finite outcome sets.}
 
 Explicitly, for settings \(P=(P_i)\) and \(R=(R_j)\), Alice computes \(A(\omega,P)\) and a bit \(M(\omega,P)\). Bob computes \(B(\omega,M,R)\). The required equality is
 \[
@@ -57,14 +58,14 @@ Renner and Quintino [2] give a one-bit protocol when
 \[
   \frac{2p(1-p)}{2p-1}\log\frac p{1-p}+2(1-p)\le1 .
 \]
-Their sufficient threshold is approximately \(0.83426\). We lower the sufficient endpoint to \(0.65\). Our comparison concerns the maximum communication per trial. At \(p=1/2\), Toner and Bacon [1] already established sufficiency. The interval \(1/2<p<13/20\) remains unresolved.
+Their sufficient threshold is approximately \(0.83426\). We lower the sufficient endpoint to \(0.625\). Our comparison concerns the maximum communication per trial. At \(p=1/2\), Toner and Bacon [1] already established sufficiency. The interval \(1/2<p<5/8\) remains unresolved.
 
 \heading{Proof outline}
-A shared seed offers two possible tables of Bob's responses. We control the probability that both fall in any given set. This gives a score bound for finite settings and then a single law for all settings. Seven exact interval certificates apply on \(3/10\le 2p-1\le1/2\) and an analytic overlap bound covers the rest.
+A shared seed offers two possible tables of Bob's responses. We control the probability that both fall in any given set. This gives a score bound for finite settings and then a single law for all settings. Eleven exact interval certificates cover \(1/4\le 2p-1\le1/2\). A change in the two sampling laws at low bias extends the \href{https://github.com/Kuprel/oqm-n18/tree/2f28f6d32407a5736b90f9cd7b8f97cc1f214a0a}{previous endpoint of \(13/20\)} to \(5/8\). An analytic overlap bound covers the remaining upper range.
 
-\proofs{\src{CertifiedRange}{28}{certified_projective} is the theorem for (1).
+\proofs{\src{Extension/Result}{31}{five_eighths_projective} is the theorem for (1).
 \src{Projective}{32}{ProjectiveOneBit} fixes the quantifiers.
-\src{CertifiedRange}{33}{question_iff_remaining} isolates the open interval.}
+\src{Extension/Result}{35}{question_iff_below_five_eighths} isolates the open interval.}
 
 \newpage
 \titleline{From finite scores to all settings}
@@ -125,48 +126,81 @@ The left side is the probability that both offered labels belong to \(A\). To pr
 \proofs{\src{Probes}{91}{bornMass_law} gives the joint law. \src{HingeCost}{60}{paired_fee} gives (4) on cells. \src{Offers}{71}{of_offers} proves the score implication. Lean uses radial volume integrals for the spherical averages, with the common radial factor canceled.}
 
 \newpage
-\titleline{An integral test for all cut masses}
-\heading{The range \(3/10\le c\le1/2\)}
-Take the following two densities, using the convention of (4).
-\[
- Q=\min\{(c+1/c)z,\,1+cz\},\qquad
- (q_N,q_S)=(Q,0),\qquad(e_N,e_S)=(1+cz-Q,1-cz).
-\]
-The first branch of \(Q\) holds up to \(z=c\). Integration in uniform \(z\in[0,1]\) gives \(\E Q=1\), and the sum over both offers is two. Both laws are nonnegative and independent of \(u\).
+\titleline{Two laws for the interval certificates}
 
+We prove (5) for \(1/4\le c\le1/2\) by testing integrals. Throughout these pages each of the two copies has its own full sphere average, as on page 3. In particular \(z\) is uniform on \([0,1]\).
+
+\heading{Moving probability toward the poles}
+Use \(\delta=7/500\) on \([1/4,3/10]\) and \(\delta=0\) on \([3/10,1/2]\). Either works at the join. Put
+\[
+ \begin{aligned}
+  R&=1-2\delta+\delta z,& G&=\delta\pp{2z-1},&
+  B&=c+5\delta/2,\\
+  K_*&=c+\delta+\frac{(1-2\delta)^2}{B},&
+  Q&=\min(K_*z,R+cz).
+ \end{aligned}
+\]
+Independently sample the two offers with densities
+\[
+ (q_N,q_S)=(Q+11G,0),\qquad
+ (e_N,e_S)=(R+cz-Q,\ R-cz+G).
+\]
+These are nonnegative and do not depend on Alice's input. The second law has a triangular northern density \(\pp{1-2\delta-(1-2\delta)^2 z/B}\) of width \(B/(1-2\delta)<1\), hence mass \(B/2\). Since \(\E G=\delta/4\), its southern mass is \(1-B/2\). The sum of all four densities is \(2R+12G\), of mean two. Thus both laws are normalized. At \(\delta=0\) the first law reduces to \(\min((c+1/c)z,1+cz)\) on the northern copy. The positive value of \(\delta\) lowers its initial slope, which is important at small cut masses.
+
+\heading{A sufficient test}
 For each \(a\in[0,1]\) we seek a real \(b\) with
 \[
  L(a,b)=\E\sum_{j=N,S}\pp{m_j-ae_j-bq_j}\le(1-a)(1-b). \tag{6}
 \]
-Take \(a=q(A)\). Integrating the arguments of the positive parts on the complement of \(A\) gives \((1-a)(1-b)+ae(A)-m_u(A)\). This proves (5). Positive parts of cell integrals are bounded by integrals of positive parts, so the continuous estimate suffices for the finite cells.
+Take \(a=q(A)\). Integrating the arguments of the positive parts on the complement of \(A\) gives \((1-a)(1-b)+ae(A)-m_u(A)\). Hence (6) gives (5). The positive part of each cell integral is bounded by the integral of the positive part.
 
-\heading{Interpolating in \(a\)}
-A knot \((a_i,b_i,d_i)\) certifies (6) with the additional term \(d_i^2\) on the left. The initial knot has \(a_0=d_0=0\) and \(0\le b_0\le 2c^2/(1+c^2)\), so \(b_0 Q\le2cz\le m_N\). The positive parts then integrate to \(1-b_0\). Between consecutive knots linearly interpolate \(a,b\). Convexity of \(L\) suffices when
+\heading{Interpolating in the cut mass}
+A knot \((a_i,b_i,d_i)\) certifies (6) with an extra \(d_i^2\) on the left. Between successive knots interpolate \(a,b\) linearly. By convexity of \(L\), this preserves (6) if
 \[
         (a_{i+1}-a_i)(b_{i+1}-b_i)\le (d_i+d_{i+1})^2 . \tag{7}
 \]
-Indeed, for weights \(x,y\ge0\), \(x+y=1\), the interpolated right hand side exceeds the required one by \(xy\,\Delta a\,\Delta b\), while \(xd_i^2+yd_{i+1}^2-xy(d_i+d_{i+1})^2=(xd_i-yd_{i+1})^2\).
+Indeed, for weights \(x,y\ge0\), \(x+y=1\), the excess of the interpolated right side is \(xy\,\Delta a\,\Delta b\), while \(xd_i^2+yd_{i+1}^2-xy(d_i+d_{i+1})^2=(xd_i-yd_{i+1})^2\).
 
-\heading{The end of the interval}
-For \(1-a\le c/2\) take \(r=(1-a)/(1+c)\), \(b=a+2cr\). Let \(t=\sqrt{1-c^2u_z^2}\), \(w=(u_x,-u_y,su_z)/t\) and \(X=|w\cdot\lambda|\). Then \(T=st\,w\cdot\lambda+c^2u_z\lambda_z\). Using \(s^2\le st\le(s^2+t^2)/2\) and \(2|u_z|z\le u_z^2+z\) gives
+\proofs{\src{Extension/Laws}{112}{north_total}, \src{Extension/Laws}{153}{primary_total}, \src{Extension/Test}{114}{of_meanCost} and \src{Extension/Anchors}{50}{Anchor.segment} cover the modified laws. For \(\delta=0\) see \src{LatitudeDraw}{46}{slope_sum}, \src{HingeTest}{61}{of_balance} and \src{HingeChord}{59}{Knot.segment}.}
+\newpage
+\titleline{The two ends of the cut interval}
+
+\heading{At zero}
+The initial knot has \(a_0=d_0=0\) and \(0\le b_0\le 2c/K_*\). Since \(q_N\le K_*z\) we get \(b_0 q_N\le 2cz\le m_N\), so \(L(0,b_0)=1-b_0\). To see the bound on \(q_N\) for \(\delta>0\), only \(z\ge1/2\) needs checking. There \(R+cz+11G\le K_*z\) by \(K_*\ge c+\delta+2\). Each strip checks its initial condition at the lower endpoint, where \(2c/K_*\) is smallest.
+
+\heading{One estimate for both laws}
+Let \(t=\sqrt{1-c^2u_z^2}\), \(w=(u_x,-u_y,su_z)/t\) and \(X=|w\cdot\lambda|\). Then \(w\) is a unit vector and \(T=st\, w\cdot\lambda+c^2u_z\lambda_z\). Put \(U=\pp{2z-1}\), \(W=1-z/2-U/2\). Using \(s^2\le st\le(s^2+t^2)/2\) and \(2|u_z|z\le u_z^2+z^2\) gives
 \[
- |T|\le1-s^2(1-X)-\tfrac12 c^2(1-z).
+ |T|\le 1-s^2(1-X)-\tfrac12 c^2(1-z^2)
+       \le 1-s^2(1-X)-\tfrac12 c^2 W .
 \]
-Since \(Q\ge(1+c)z\), the north argument in (6) is at most the south argument \(M-a-(1-a)cz\). The branch \(M=cz\) gives no excess. The displayed bound and \(1-a\le c/2\) bound each positive part by \(s^2\pp{X-1+r}\). Their total average is at most \(s^2r^2=(1-a)(1-b)\).
+Here \(W\) is the linear interpolant of \(1-z^2\) at \(0,1/2,1\) and \(W\ge1-z\).
 
-\proofs{\src{LatitudeDraw}{46}{slope_sum}, \src{HingeTest}{61}{of_balance}, \src{Knots}{9}{first_valid}, \src{HingeChord}{59}{Knot.segment}, \src{PoleGap}{12}{pole_gap} and \src{SmallTail}{43}{balance_tail}.}
+\heading{The modified laws, \(\delta=7/500\)}
+Write \(E=1-a\). The final knot has \(a\ge9/10\) and satisfies \(Ec/2\le c^2/2-2a\delta\). This persists as \(a\) increases since \(c/2>2\delta\). Take \(b=a\). The total densities on the south and north copies are \(1-cz-2\delta W\) and \(1+cz-2\delta W+10\delta U\). When \(M=cz\), both positive parts in (6) vanish. Otherwise the last display bounds the respective arguments by
+\[
+ -s^2(1-X)+E(1-c/2),\qquad -s^2(1-X)+E(1+c/8).
+\]
+For the first use \(z+W/2\ge1/2\). For the second use \(z-W/2-1/8\le7U/8\) and \(7Ec/8\le10a\delta\). As \(X\) is uniform, the mean of \(\pp{k-s^2(1-X)}\) is \(k^2/(2s^2)\) for \(0\le k\le s^2\). Both heights meet this condition, and \((1-c/2)^2+(1+c/8)^2\le2s^2\) for \(c\le3/10\), proving (6).
 
+\heading{The original laws, \(\delta=0\)}
+For \(E\le c/2\) take \(r=E/(1+c)\), \(b=a+2cr\). Since \(Q\ge(1+c)z\), the north argument is at most the south argument \(M-a-Ecz\). The branch \(M=cz\) gives no excess. The bound on \(|T|\) with \(W\ge 1-z\) bounds each positive part by \(s^2\pp{X-1+r}\). Their total mean is at most \(s^2r^2=(1-a)(1-b)\).
+
+\proofs{\src{Extension/Anchors}{76}{primary_le}, \src{Extension/Ends}{7}{start_at}, \src{Extension/Projection}{29}{polygon_gap}, \src{Extension/Tail}{16}{tail_point}, \src{Extension/Tail}{71}{cap_integral}, \src{Extension/Tail}{108}{tail_bound} and \src{Extension/Ends}{18}{end_at}. For \(\delta=0\) see \src{Knots}{9}{first_valid} and \src{SmallTail}{43}{balance_tail}.}
 \newpage
 \titleline{Bounding a whole sphere by finite sums}
 
-\heading{The quantity evaluated at a knot}
-Fix \(0\le a\le b\le1\). For real \(T\), put \(M=\max(|T|,cz)\) and write
+\heading{A correction that restores convexity}
+Fix \(0\le a\le b\le1\). For real \(T\), put \(M=\max(|T|,cz)\), and for a trial slope \(K\) let \(Q_K=\min(Kz,R+cz)\). Define
 \[
- f(c,K,z,T)=\pp{M-a-(1-a)cz}
-    +\pp{M-a+(1-a)cz-(b-a)\min(Kz,1+cz)} .
+ \begin{aligned}
+ f(c,K,z,T)={}&\max\{M-aR-(1-a)cz,\ aG\}\\
+               &+\max\{M-aR+(1-a)cz-(b-a)Q_K,\ 11bG\}.
+ \end{aligned}
 \]
-At \(K=c+1/c\) this is the integrand of (6). It is even and convex in \(T\), nonincreasing in \(K\), and jointly convex in \((cz,Kz,T)\) with \(a,b\) fixed. These facts follow by taking maxima of affine functions, using \(b-a\ge0\).
+For \(K=K_*\) this equals the integrand of (6) plus \((a+11b)G\). Its mean therefore exceeds \(L(a,b)\) by the known amount \((a+11b)\delta/4\). Each maximum is convex in \((z,cz,Kz,T)\), since \(b-a\ge0\) and \(G\) is convex. Also \(f\) is even in \(T\) and nonincreasing in \(K\) for \(z\ge0\). The correction is needed because subtracting the positive part in \(G\) inside the original test can destroy convexity in latitude.
 
+\heading{Longitude}
 Put \(t=|u_z|\), \(h=\sqrt{1-t^2}\) and \(y=\sqrt{1-z^2}\). After averaging over longitude, one may use \(T=tz+shy\cos\phi\) with \(\phi\) uniform on a full circle. For a chosen integer \(n>0\) use upper bounds
 \[
  Y_i\ \ge\ \frac{\cos((2i+1)\gamma)}{\cos\gamma},\qquad
@@ -186,25 +220,36 @@ For each pair \((z,y)\) and \((t,h)\) take a polygonal chain with nonnegative co
 \]
 The supporting line has distance at least one from the origin. Thus at a given first coordinate the edge lies above the quarter circle. In either pair separately, (8) is convex and nondecreasing in the second coordinate. Interpolate the upper values along each latitude edge and integrate in uniform \(z\) by the trapezoid rule. Apply the same convexity to the resulting sum in \((t,h)\). It suffices to test its values at the direction vertices.
 
-\proofs{\src{Tariff}{43}{fee_convex}, \src{OrbitNodes}{51}{orbit_bound}, \src{SweepBound}{54}{sweep_upper}, \src{Mesh}{88}{disk_aux}, \src{LatitudeMesh}{68}{latitude_upper} and \src{AngularArea}{51}{balance_upper}.}
 
+\proofs{\src{Extension/Compensated}{42}{fee_at}, \src{Extension/Compensated}{24}{adjusted_total}, \src{Extension/Compensated}{86}{fee_convex}, \src{Extension/Mixture}{41}{pair_mix} and \src{Extension/Sweep}{141}{mean_upper}. Both families use \src{OrbitNodes}{51}{orbit_bound}, \src{Mesh}{88}{disk_aux} and \src{LatitudeMesh}{68}{latitude_upper}.}
 \newpage
-\titleline{Seven exact interval certificates}
+\titleline{Eleven exact interval certificates}
 
 \heading{Covering the bias}
-In a closed bias interval \([l,h]\) fix \(d,r>0\) with \(d^2+r^2\le1\). At each endpoint \(c\) use rational \(K,S\) satisfying
+On a closed bias interval \([l,h]\) choose \(d,r>0\) with \(d^2+r^2\le1\), and let \(B_x=x+5\delta/2\). At each endpoint \(c\) use rational \(K,S\) satisfying
 \[
- (K-c)d^2\le2d-c,\qquad 1-dc\le rS,\qquad S\ge0 . \tag{10}
+ (K-c-\delta)B_d^2\le (1-2\delta)^2(2B_d-B_c),\qquad
+ 1-dc\le rS,\quad S\ge0. \tag{10}
 \]
-The affine interpolants of \(K,S\) still satisfy (10). The square \((c-d)^2\ge0\) implies \(K\le c+1/c\), while \(dc+rs\le1\) implies \(S\ge s\). By the convexity on page 5, the two endpoint tests cover every intermediate bias using the same knot and grids.
+Affine interpolation in \(c\) preserves (10). The square \((B_c-B_d)^2\ge0\) gives \(K\le K_*\), and \(dc+rs\le1\) gives \(S\ge s\). By convexity on page 6, testing both endpoints bounds every intermediate bias for the same knot and grids.
 
 \heading{The finite comparisons}
-For each knot and each direction vertex at each bias endpoint the trapezoid sum of (8) must be at most \((1-a)(1-b)-d_i^2\). One such comparison is called a row. The table counts positive-\(a\) knots, excluding the analytic initial knot. All decimals are exact.
+For each positive-\(a\) knot and each direction vertex at each bias endpoint, the trapezoid sum of (8) must be at most
+\[
+              (1-a)(1-b)-d_i^2+(a+11b)\delta/4 .
+\]
+One such comparison is called a row. Entries E4 through E1 use \(\delta=7/500\), and entries 7 through 1 use \(\delta=0\). The table excludes the analytic initial knots. All decimal endpoints are exact.
+
 \begin{center}
 \renewcommand{\arraystretch}{1.13}
 \begin{tabular}{rcrr}
 \hline
-File number & Bias interval & Knots & Rows\\ \hline
+File & Bias interval & Knots & Rows\\ \hline
+\bandrow{4}{[0.25,0.255]}{14}{542}
+\bandrow{3}{[0.255,0.265]}{12}{454}
+\bandrow{2}{[0.265,0.28]}{12}{388}
+\bandrow{1}{[0.28,0.30]}{9}{242}
+\hline
 \striprow{7}{[0.30,0.31]}{10}{334}
 \striprow{6}{[0.31,0.32]}{10}{284}
 \striprow{5}{[0.32,0.333333]}{9}{242}
@@ -213,16 +258,39 @@ File number & Bias interval & Knots & Rows\\ \hline
 \striprow{2}{[0.375,0.41]}{7}{130}
 \striprow{1}{[0.41,0.50]}{6}{100}
 \hline
-& Total & 57 & 1,460\\ \hline
+& Total & 104 & 3,086\\ \hline
 \end{tabular}
 \end{center}
-For example, file 7 uses \(d=0.307\), \(r=0.951709\), with \((K,S)=(3.631600,0.953969)\) at the left and \((3.535498,0.950743)\) at the right. Its first positive knot is \((0.019,0.16513,0.002)\) with \(n=128\), 102 latitude vertices and 36 direction vertices. The final knot has \(a=0.85\), where the tail estimate applies.
+
+\slab{The four new intervals cover \(1/4\le c\le3/10\). The seven remaining intervals reach \(c=1/2\), where the analytic proof begins. Since \(p=(1+c)/2\), the lower endpoint is exactly \(5/8\).}
+
+\proofs{\src{Extension/Strip}{37}{tangent_lower}, \src{Extension/Strip}{56}{tangent_upper}, \src{Extension/Strip}{86}{grid_valid} and \src{Extension/Table}{96}{validate} cover entries E4 through E1. See \src{GridValid}{15}{grid_valid} and \src{IntervalProof}{44}{validate} for the original entries.}
+\newpage
+\titleline{How to check an interval}
+
+\heading{The left endpoint}
+For E4 the bias is in \([0.25,0.255]\). The supporting direction uses \(d=0.254\), \(r=0.967204\). The endpoint values \((K,S)\) in (10) are \((3.578396,0.968255)\) at the left and \((3.526836,0.966942)\) at the right. Start at \((0,0.139702,0)\). The first positive knot is
+\[
+          (a,b,d_i)=(0.0115,0.139702,0.0015).
+\]
+Its grid has \(n=128\), 137 latitude vertices and 55 direction vertices. This knot alone needs \(2\cdot55=110\) row comparisons. Its \(b\) is unchanged from the initial knot, so (7) holds immediately. The next knot is \((0.017,0.168,0.011)\). For this step
+\[
+          0.0055\cdot0.028298=0.000155639\le0.0125^2=0.00015625 .
+\]
+After the last knot, at \(a=0.967\), the modified tail on page 5 applies. Indeed at \(c=1/4\) we have \(Ec/2=0.004125\le0.004174=c^2/2-2a\delta\). Increasing \(c\) only increases the slack.
 
 \heading{Integer enclosures}
-All inputs to a row use denominator \(10^6\). To enclose the cosines, start at \(C_1=0\) and use \(C_{2n}=\sqrt{2+C_n}\) for \(C_n=2\cos(\pi/(2n))\). The sequence starting at \(x_0=x_1=1\) with \(x_{i+2}=C_n x_{i+1}-x_i\) has \(x_{i+1}=\cos((2i+1)\gamma)/\cos\gamma\). Integer brackets at scale \(10^{64}\) enclose both sides of the recurrence before rounding up. The kernel checks the brackets, (9), (10), the rows and (7). Numerical search only supplied the certificate data.
+All inputs to a row use denominator \(10^6\). To enclose the cosines, start at \(C_1=0\) and use \(C_{2n}=\sqrt{2+C_n}\) for \(C_n=2\cos(\pi/(2n))\). The sequence starting at \(x_0=x_1=1\) with \(x_{i+2}=C_n x_{i+1}-x_i\) has \(x_{i+1}=\cos((2i+1)\gamma)/\cos\gamma\). Integer brackets at scale \(10^{64}\) enclose both sides of the recurrence before rounding up.
 
-\proofs{\src{NodesCheck}{39}{nodes_checked}, \src{Table}{35}{table_sound}, \src{GridValid}{15}{grid_valid}, \src{IntervalProof}{44}{validate} and \src{Interval7}{17}{interval7}. The six other files follow the same scheme.}
+\heading{Independent arithmetic check}
+For a direction vertex \((t,h)\) and each latitude vertex \((z_j,y_j)\), compute the sum \(A_j\) of the \(2n\) terms inside (8). With \(D_0=10^6\), all \(D_0^5 A_j\) are integers. Put \(Z_j=D_0 z_j\). Each row checks
+\[
+ \sum_j (Z_{j+1}-Z_j)D_0^5(A_j+A_{j+1})
+ \le 4nD_0^6\left((1-a)(1-b)-d_i^2+(a+11b)\delta/4\right).
+\]
+Lean proves that this comparison implies the real inequality. The Python check evaluates both proposal densities directly and adds the correction before summing trapezoids. Numerical search supplied only the proposed data. The inequalities use exact integer arithmetic throughout.
 
+\proofs{E4 uses \src{Extension/Data}{456}{band4}, \src{Extension/Checks4}{16}{knot4_1} and \src{Extension/Band4}{15}{extend4}. The arithmetic lemmas are \src{NodesCheck}{39}{nodes_checked}, \src{Extension/Integer}{35}{icost_eq}, \src{Extension/Table}{61}{checkEntry_sound} and \src{Table}{35}{table_sound}.}
 \newpage
 \titleline{The analytic part of the proof}
 
@@ -257,7 +325,7 @@ The total mass is
 \[
   2\,\frac{81/100+1-2c^2/3}{9/5}-c+\frac{(13/60)^2}{2}-H\ \le\ 1 ,
 \]
-by substitution at \(1/2\) and monotonicity. Add any missing mass to obtain a probability law \(e\). Then \(e+Hq\ge V\). Page 8 constructs \(g\) with the stronger upper bound \((1-a)g\le V-R\).
+by substitution at \(1/2\) and monotonicity. Add any missing mass to obtain a probability law \(e\). Then \(e+Hq\ge V\). Page 10 constructs \(g\) with the stronger upper bound \((1-a)g\le V-R\).
 
 \proofs{\src{Tilted}{16}{tilted_cut}, \src{Room}{43}{room_envelope}, \src{BudgetCaps}{17}{deduction_le}, \src{BudgetCaps}{47}{total_budget} and \src{AnalyticRange}{16}{offer_wedge}.}
 
@@ -283,18 +351,18 @@ For the second inequality use \(H+5c^2/4\le53/80\), \(H\le0.35,0.23\) respective
 \heading{Clipping the projections}
 Let \(C_b\) be the smaller absolute projection on these two axes, capped at \(b\), when their signs agree, and zero otherwise. Then \((1-v)C_b\le R\), by multiplying the two projections by \(1\pm c u_z\) and taking their smaller magnitude on agreement. Also \(2\E C_b\ge 2kb-b^2\) for \(0\le b\le1\). Indeed twice \(C_b\) is the sum of the two absolute clipped values minus their absolute difference. Each mean magnitude is \(b-b^2/2\). Integrate disagreement of the two threshold tests from \(-b\) to \(b\). At each threshold its probability is at most the angle divided by \(\pi\), since each circular slice about the rotation axis compares two equal arcs shifted by that angle.
 
-Take \(w,X\) as on page 4. Set
+Take \(w,X\) as on page 5. Set
 \[
  g=\frac{\eta}{a}C_{ak}-\frac{\eta}{1-a}\pp{X-1+(1-a)k}.
 \]
-The cap average gives \(2\E g\ge\eta k^2\) and clearly \(ag\le R\). If \(R=0\), then \(g\le0\). Otherwise \((1-a)g\le\eta(1-X)\le J-|T|=V-R\), using \(st+c^2|u_z|z\le B\) and the decomposition of \(T\) on page 4. This proves (11).
+The cap average gives \(2\E g\ge\eta k^2\) and clearly \(ag\le R\). If \(R=0\), then \(g\le0\). Otherwise \((1-a)g\le\eta(1-X)\le J-|T|=V-R\), using \(st+c^2|u_z|z\le B\) and the decomposition of \(T\) on page 5. This proves (11).
 
 \proofs{\src{WedgeData}{48}{wedge_data}, \src{Tradeoff}{36}{along_rate}, \src{Tradeoff}{65}{transverse_rate}, \src{Mutual}{47}{sharedClip_total}, \src{SharedBound}{75}{shared_pointwise} and \src{Compensation}{81}{common_exists}.}
 
 \newpage
 \titleline{The upper range \(31/50<c<1\)}
 
-Use the same first law and remainder as on page 7. Retain \(B^2=s^2+c^2z^2\), and now set
+Use the same first law and remainder as on page 9. Retain \(B^2=s^2+c^2z^2\), and now set
 \[
  J=\frac{p^2+B^2}{2p},\quad V=J-cz,\quad
  H=\frac{(1-c)(14+5c)}{36(1+c)} .
@@ -341,16 +409,17 @@ For completeness take \(p=1/2\). Two independent uniform directions suffice. The
 \]
 This is the positive-part test with both offers uniform and \(b=a\). It proves the known endpoint within the same model.
 
-\slab{\lead{Remaining question.} A positive answer to N18 now requires a simultaneous law for every \(1/2<p<13/20\). A negative answer is equivalent to a strict violation of (3) by a finite list of tests for one such \(p\). The number \(13/20\) is a sufficient threshold. We make no claim of optimality.}
+\slab{\lead{Remaining question.} A positive answer to N18 now requires a simultaneous law for every \(1/2<p<5/8\). A negative answer is equivalent to a strict violation of (3) by a finite list of tests for one such \(p\). The number \(5/8\) is a sufficient threshold. We make no claim of optimality.}
 
 \heading{How to check the result}
-The \href{https://github.com/Kuprel/oqm-n18/tree/9082cf3fa4d707a97e18838f02d927606045b373}{proof source at commit \lean{9082cf3}} pins Lean and Mathlib to 4.33.0. Each page links to the corresponding source declarations. From the project root run
+The \href{https://github.com/Kuprel/oqm-n18/tree/a31927b3911eddca0e355c0870b3f7afa9a2700b}{proof source at commit \lean{a31927b}} pins Lean and Mathlib to 4.33.0. Each page links to the corresponding source declarations. From the project root run
 \begin{quote}\ttfamily
 lake exe cache get\\
 ./verify.sh\\
-python3 -B check\_intervals.py
+python3 -B check\_intervals.py\\
+python3 -B check\_extension.py
 \end{quote}
-The shell script builds the library, checks axiom dependencies including private declarations, checks coverage of kernel replay and runs finite score tests. The permitted axioms are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The independent standard-library Python check reads the integer literals in the Lean files. It checks the 57 interior knots and 1,460 rows on page 6. The geometric and interpolation arguments are proved in Lean. The finite six-setting example in the source is separate from the interval theorem.
+The shell script builds the library, checks axiom dependencies including private declarations, checks coverage of kernel replay and runs finite score tests. The permitted axioms are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The two independent Python checks use the standard library and read the data in the Lean files. They check all 104 positive knots and 3,086 rows on page 7. The geometric and interpolation arguments are proved in Lean. The finite six-setting example in the source is separate from the interval theorem.
 
 \heading{References}
 {\small
@@ -360,8 +429,8 @@ The shell script builds the library, checks axiom dependencies including private
 
 [3] P. Sidajaya, A. D. Lim, B. Yu and V. Scarani, \href{https://doi.org/10.22331/q-2023-10-24-1150}{Neural network approach to the simulation of entangled states with one bit of communication}, Quantum \textbf{7}, 1150 (2023). This work gives numerical evidence for the full range.
 
-\lead{AI use.} Brett Kuprel directed the project. OpenAI Codex searched the literature, developed the arguments and certificates, wrote the Lean proofs, verification scripts and manuscript, and ran the checks. Independent review is pending.\par}
+\lead{AI use.} Brett Kuprel directed the project. OpenAI Codex was the only AI tool used. It searched the literature, developed the arguments and certificates, wrote the Lean proofs, verification scripts and manuscript, and ran the checks. Independent review is pending.\par}
 
 \proofs{\src{Maximal}{114}{maximally_entangled_projective} gives the endpoint.
-\src{CertifiedRange}{15}{certified_range} covers spin tests, and \src{CertifiedRange}{43}{not_question_iff_witness} gives the finite obstruction criterion.}
+\src{Extension/Result}{16}{five_eighths} covers spin tests, and \src{Extension/Result}{44}{not_question_iff_five_eighths_witness} gives the finite obstruction criterion.}
 \end{document}
