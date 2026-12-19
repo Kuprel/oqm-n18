@@ -1,12 +1,12 @@
-# One bit for partially entangled qubit pairs from 13/20 upwards
+# One bit for partially entangled qubit pairs from 5/8 upwards
 
-For each $p$ in $[13/20,1)$ there exists a single distribution of deterministic one-way strategies reproducing all local projective measurements on
+For each $p$ in $[5/8,1)$ there exists a single distribution of deterministic one-way strategies reproducing all local projective measurements on
 
 $$
 |\psi_p\rangle=\sqrt{p}\,|00\rangle+\sqrt{1-p}\,|11\rangle .
 $$
 
-Alice and Bob share a seed sampled independently of their settings. Alice sees her setting and the seed and chooses an output and a bit. Bob sees his setting, that bit and the seed. The law holds for each pair of settings, including both marginals. The [main theorem](N18/CertifiedRange.lean#L28) is `N18.certified_projective`.
+Alice and Bob share a seed sampled independently of their settings. Alice sees her setting and the seed and chooses an output and a bit. Bob sees his setting, that bit and the seed. The law holds for each pair of settings, including both marginals. The [main theorem](N18/Extension/Result.lean#L31) is `N18.five_eighths_projective`.
 
 The [catalogue](https://openquantumproblems.com/p/N18) cites [Renner and Quintino (2023)](https://quantum-journal.org/papers/q-2023-10-24-1149/) for the one-bit protocol above approximately $0.835$. More precisely, their sufficient condition for $p<1$ is
 
@@ -22,16 +22,18 @@ Each row links directly to the declarations cited on that page of the [paper](ou
 
 | Page | Argument | Source declarations |
 | ---: | --- | --- |
-| 1 | State the simultaneous law and the unresolved interval. | [certified_projective](N18/CertifiedRange.lean#L28), [ProjectiveOneBit](N18/Projective.lean#L32), [question_iff_remaining](N18/CertifiedRange.lean#L33) |
-| 2 | Reduce projective settings to spin, separate finite scores and use compactness. | [joint_spin](N18/Quantum.lean#L229), [grouping](N18/Quantum.lean#L170), [all_projective](N18/Projective.lean#L67), [oneBit_iff_bellBound](N18/Dual.lean#L115), [of_finite_menus](N18/Compact.lean#L85) |
-| 3 | Obtain the steered law and prove the two-offer criterion. | [bornMass_law](N18/Probes.lean#L91), [paired_fee](N18/HingeCost.lean#L60), [of_offers](N18/Offers.lean#L71) |
-| 4 | Bound the positive parts, interpolate and cover both tails. | [slope_sum](N18/LatitudeDraw.lean#L46), [of_balance](N18/HingeTest.lean#L61), [first_valid](N18/Knots.lean#L9), [Knot.segment](N18/HingeChord.lean#L59), [pole_gap](N18/PoleGap.lean#L12), [balance_tail](N18/SmallTail.lean#L43) |
-| 5 | Replace spherical averages with finite upper bounds. | [fee_convex](N18/Tariff.lean#L43), [orbit_bound](N18/OrbitNodes.lean#L51), [sweep_upper](N18/SweepBound.lean#L54), [disk_aux](N18/Mesh.lean#L88), [latitude_upper](N18/LatitudeMesh.lean#L68), [balance_upper](N18/AngularArea.lean#L51) |
-| 6 | Check the integer enclosures and interval certificates. | [nodes_checked](N18/NodesCheck.lean#L39), [table_sound](N18/Table.lean#L35), [grid_valid](N18/GridValid.lean#L15), [validate](N18/IntervalProof.lean#L44), [interval7](N18/Interval7.lean#L17) |
-| 7 | Construct the two proposals for the middle range. | [tilted_cut](N18/Tilted.lean#L16), [room_envelope](N18/Room.lean#L43), [deduction_le](N18/BudgetCaps.lean#L17), [total_budget](N18/BudgetCaps.lean#L47), [offer_wedge](N18/AnalyticRange.lean#L16) |
-| 8 | Bound the common clipped projection. | [wedge_data](N18/WedgeData.lean#L48), [along_rate](N18/Tradeoff.lean#L36), [transverse_rate](N18/Tradeoff.lean#L65), [sharedClip_total](N18/Mutual.lean#L47), [shared_pointwise](N18/SharedBound.lean#L75), [common_exists](N18/Compensation.lean#L81) |
-| 9 | Integrate the overlap for the upper range. | [margin_bounds](N18/Cubic.lean#L71), [reserve_total](N18/Score.lean#L39), [margin_total](N18/Budget.lean#L39), [budget_bound](N18/Budget.lean#L58), [improved](N18/Sharpen.lean#L88), [three_quarters](N18/AnalyticRange.lean#L69) |
-| 10 | Prove the known endpoint and characterize a finite obstruction. | [maximally_entangled_projective](N18/Maximal.lean#L114), [certified_range](N18/CertifiedRange.lean#L15), [not_question_iff_witness](N18/CertifiedRange.lean#L43) |
+| 1 | State the theorem and isolate the remaining interval. | [five_eighths_projective](N18/Extension/Result.lean#L31), [ProjectiveOneBit](N18/Projective.lean#L32), [question_iff_below_five_eighths](N18/Extension/Result.lean#L35) |
+| 2 | Reduce to spin, separate finite scores and pass to one law. | [joint_spin](N18/Quantum.lean#L229), [grouping](N18/Quantum.lean#L170), [all_projective](N18/Projective.lean#L67), [oneBit_iff_bellBound](N18/Dual.lean#L115), [of_finite_menus](N18/Compact.lean#L85) |
+| 3 | Identify the steered law and prove the cut criterion. | [bornMass_law](N18/Probes.lean#L91), [paired_fee](N18/HingeCost.lean#L60), [of_offers](N18/Offers.lean#L71) |
+| 4 | Normalize both offers and interpolate in the cut mass. | [north_total](N18/Extension/Laws.lean#L112), [primary_total](N18/Extension/Laws.lean#L153), [of_meanCost](N18/Extension/Test.lean#L114), [Anchor.segment](N18/Extension/Anchors.lean#L50), [slope_sum](N18/LatitudeDraw.lean#L46), [of_balance](N18/HingeTest.lean#L61), [Knot.segment](N18/HingeChord.lean#L59) |
+| 5 | Prove the estimates at both ends of the cut interval. | [primary_le](N18/Extension/Anchors.lean#L76), [start_at](N18/Extension/Ends.lean#L7), [polygon_gap](N18/Extension/Projection.lean#L29), [tail_point](N18/Extension/Tail.lean#L16), [cap_integral](N18/Extension/Tail.lean#L71), [tail_bound](N18/Extension/Tail.lean#L108), [end_at](N18/Extension/Ends.lean#L18), [first_valid](N18/Knots.lean#L9), [balance_tail](N18/SmallTail.lean#L43) |
+| 6 | Restore convexity by an exact correction and bound spherical averages. | [fee_at](N18/Extension/Compensated.lean#L42), [adjusted_total](N18/Extension/Compensated.lean#L24), [fee_convex](N18/Extension/Compensated.lean#L86), [pair_mix](N18/Extension/Mixture.lean#L41), [mean_upper](N18/Extension/Sweep.lean#L141), [orbit_bound](N18/OrbitNodes.lean#L51), [disk_aux](N18/Mesh.lean#L88), [latitude_upper](N18/LatitudeMesh.lean#L68) |
+| 7 | Interpolate the bias between two certified endpoints. | [tangent_lower](N18/Extension/Strip.lean#L37), [tangent_upper](N18/Extension/Strip.lean#L56), [Extension.grid_valid](N18/Extension/Strip.lean#L86), [Extension.validate](N18/Extension/Table.lean#L96), [grid_valid](N18/GridValid.lean#L15), [validate](N18/IntervalProof.lean#L44) |
+| 8 | Check a worked example and the integer arithmetic. | [band4](N18/Extension/Data.lean#L456), [knot4_1](N18/Extension/Checks4.lean#L16), [extend4](N18/Extension/Band4.lean#L15), [nodes_checked](N18/NodesCheck.lean#L39), [icost_eq](N18/Extension/Integer.lean#L35), [checkEntry_sound](N18/Extension/Table.lean#L61), [table_sound](N18/Table.lean#L35) |
+| 9 | Construct laws for the analytic part of the proof. | [tilted_cut](N18/Tilted.lean#L16), [room_envelope](N18/Room.lean#L43), [deduction_le](N18/BudgetCaps.lean#L17), [total_budget](N18/BudgetCaps.lean#L47), [offer_wedge](N18/AnalyticRange.lean#L16) |
+| 10 | Clip the two projections and control their overlap. | [wedge_data](N18/WedgeData.lean#L48), [along_rate](N18/Tradeoff.lean#L36), [transverse_rate](N18/Tradeoff.lean#L65), [sharedClip_total](N18/Mutual.lean#L47), [shared_pointwise](N18/SharedBound.lean#L75), [common_exists](N18/Compensation.lean#L81) |
+| 11 | Integrate a common lower bound for the upper range. | [margin_bounds](N18/Cubic.lean#L71), [reserve_total](N18/Score.lean#L39), [margin_total](N18/Budget.lean#L39), [budget_bound](N18/Budget.lean#L58), [improved](N18/Sharpen.lean#L88), [three_quarters](N18/AnalyticRange.lean#L69) |
+| 12 | Prove the known endpoint and the finite obstruction criterion. | [maximally_entangled_projective](N18/Maximal.lean#L114), [five_eighths](N18/Extension/Result.lean#L16), [not_question_iff_five_eighths_witness](N18/Extension/Result.lean#L44) |
 
 ## From a finite test to one shared probability law
 
@@ -78,54 +80,58 @@ Indeed, multiply the second inequality by $1-a$ on $A$ and the third by $a$ on i
 
 ## Interval certificates
 
-The interval certificates cover the lower range by a different choice of the two laws.
+The [original seven certificates](N18/CertifiedRange.lean#L15) cover $0.30\le c\le0.50$. The [four new ones](N18/Extension/Result.lean#L16) extend the lower endpoint to $0.25$. This section uses one notation for both families. Put $\delta=7/500$ on the four new intervals and $\delta=0$ on the original seven.
 
-Here is the spherical notation for [LatitudeDraw.lean](N18/LatitudeDraw.lean) and [HingeCost.lean](N18/HingeCost.lean). Use normalized uniform surface measure on unit vectors $\lambda$. Each vector has two copies, labeled $N$ and $S$ according to whether the sign response at the pole is positive or negative. Set
+For a uniform unit vector $\lambda$, write $z=|\lambda_z|$, $T=Du\cdot\lambda$, $M=\max(|T|,cz)$ and $[x]_+=\max(x,0)$. Orient the line through $\lambda$ north or south according to the label. Each copy carries a full uniform probability average. Introduce
 
 $$
-z=|\lambda_z|,\quad T=s(u_x\lambda_x-u_y\lambda_y)+u_z\lambda_z,\quad
-M=\max(|T|,cz),\quad Q=\min((c+1/c)z,1+cz).
+R=1-2\delta+\delta z,\qquad G=\delta[2z-1]_+,\qquad
+K_*=c+\delta+\frac{(1-2\delta)^2}{c+5\delta/2},\qquad Q=\min(K_*z,R+cz).
 $$
 
-The densities below are relative to uniform measure on each copy, with the two contributions added.
-
-| Law | $N$ | $S$ |
+| Law | North | South |
 | --- | --- | --- |
-| First offer $q$ | $Q$ | $0$ |
-| Second offer $e$ | $1+cz-Q$ | $1-cz$ |
+| First offer $q$ | $Q+11G$ | $0$ |
+| Second offer $e$ | $R+cz-Q$ | $R-cz+G$ |
 | Target $m_u$ | $M+cz$ | $M-cz$ |
 
-For each $a\in[0,1]$, find a real $b$ such that
+The [new laws](N18/Extension/Laws.lean) move some mass toward larger absolute heights. The northern part of $e$ is triangular with mass $(c+5\delta/2)/2$. Its southern mass is the complement. The sum of the two offers has total mass two. At $\delta=0$ these identities reproduce the [original laws](N18/LatitudeDraw.lean).
+
+For each $a\in[0,1]$ find $b$ such that
 
 $$
-\sum_{j\in\{N,S\}}\int [m_{u,j}-a e_j-b q_j]_+\,d\lambda
-\ \le\ (1-a)(1-b),\qquad [x]_+=\max(x,0).
+\mathbb E\sum_{j=N,S}[m_j-ae_j-bq_j]_+\le(1-a)(1-b).
 $$
 
-To see why this suffices, set $a=q(A)$ and integrate the expression inside the positive part over the complement of $A$. Rearranging yields the cut inequality. Taking positive parts after grouping into cells can only decrease the left side. [HingeTest.lean](N18/HingeTest.lean) proves that this integral condition implies the required one-bit simulation.
+For a cut $A$ take $a=q(A)$ and integrate the arguments of the positive parts over the complement. The result is $(1-a)(1-b)+a e(A)-m_u(A)$, proving the required cut inequality. The [formal argument](N18/Extension/Test.lean) also bounds positive parts of cell integrals by integrals of positive parts.
 
-The certificate needs to cover the continuous variables $u,c,a$. It does so in three steps.
+### From finite inequalities to the continuum
 
-1. **Directions.** A finite angular average bounds the integral over longitude. Two outer polygons bound the latitude and Alice's direction. Edge determinant tests ensure that every segment stays outside the unit disk. Convexity then extends the vertex bounds to the disk. See [OrbitNodes](N18/OrbitNodes.lean), [Mesh](N18/Mesh.lean) and [AngularArea](N18/AngularArea.lean).
-2. **Bias.** Within each interval a tangent bounds $c+1/c$ from below and a supporting line bounds $\sqrt{1-c^2}$ from above. Convexity extends the two endpoint tests throughout that interval. See [IntervalGrid](N18/IntervalGrid.lean) and [GridValid](N18/GridValid.lean).
-3. **Cut mass.** A knot $(a_i,b_i,m_i)$ satisfies the integral bound with an additional $m_i^2$ on the left. The integral is convex in $(a,b)$. Between consecutive knots the difference between the interpolated right side and the desired quadratic is absorbed by the margins when $(a_{i+1}-a_i)(b_{i+1}-b_i)\le(m_i+m_{i+1})^2$. [HingeChord.lean](N18/HingeChord.lean) proves this interpolation. [Knots.lean](N18/Knots.lean) and [SmallTail.lean](N18/SmallTail.lean) treat $a=0$ and $1-a\le c/2$ analytically.
+1. **Cut masses.** An interior knot $(a_i,b_i,d_i)$ satisfies the displayed inequality with an additional $d_i^2$ on the left. [Convex interpolation](N18/Extension/Anchors.lean#L50) covers the gaps when $(a_{i+1}-a_i)(b_{i+1}-b_i)\le(d_i+d_{i+1})^2$. At $a=0$ the first coefficient needs $b_0 K_*\le2c$. The [new tail estimate](N18/Extension/Tail.lean#L108) uses two spherical caps and $b=a$. The [original tail](N18/SmallTail.lean#L43) uses $b=a+2c(1-a)/(1+c)$.
+2. **Directions.** [Add $(a+11b)G$ to the integrand](N18/Extension/Compensated.lean#L42) to restore convexity in latitude. Its mean is exactly $(a+11b)\delta/4$. The [angular bound](N18/Extension/Sweep.lean#L141) uses a regular polygon for longitude and outer polygons for latitude and Alice's direction. The [disk argument](N18/Mesh.lean#L88) extends the inequalities from the vertices to all directions.
+3. **Bias.** One supporting line bounds $K_*$ from below and one bounds $\sqrt{1-c^2}$ from above. [Convexity between the endpoints](N18/Extension/Strip.lean) gives the whole closed interval. The two laws are allowed to depend on the state parameter.
 
-| Closed interval for $c=2p-1$ | Interior knots | Lean proof |
-| --- | ---: | --- |
-| $[0.30,0.31]$ | 10 | [Interval7](N18/Interval7.lean) |
-| $[0.31,0.32]$ | 10 | [Interval6](N18/Interval6.lean) |
-| $[0.32,0.333333]$ | 9 | [Interval5](N18/Interval5.lean) |
-| $[0.333333,0.35]$ | 8 | [Interval4](N18/Interval4.lean) |
-| $[0.35,0.375]$ | 7 | [Interval3](N18/Interval3.lean) |
-| $[0.375,0.41]$ | 7 | [Interval2](N18/Interval2.lean) |
-| $[0.41,0.5]$ | 6 | [Interval1](N18/Interval1.lean) |
+| Bias interval | Knots | Endpoint rows | Lean |
+| --- | ---: | ---: | --- |
+| $[0.25,0.255]$ | 14 | 542 | [E4](N18/Extension/Band4.lean) |
+| $[0.255,0.265]$ | 12 | 454 | [E3](N18/Extension/Band3.lean) |
+| $[0.265,0.28]$ | 12 | 388 | [E2](N18/Extension/Band2.lean) |
+| $[0.28,0.30]$ | 9 | 242 | [E1](N18/Extension/Band1.lean) |
+| $[0.30,0.31]$ | 10 | 334 | [7](N18/Interval7.lean) |
+| $[0.31,0.32]$ | 10 | 284 | [6](N18/Interval6.lean) |
+| $[0.32,0.333333]$ | 9 | 242 | [5](N18/Interval5.lean) |
+| $[0.333333,0.35]$ | 8 | 208 | [4](N18/Interval4.lean) |
+| $[0.35,0.375]$ | 7 | 162 | [3](N18/Interval3.lean) |
+| $[0.375,0.41]$ | 7 | 130 | [2](N18/Interval2.lean) |
+| $[0.41,0.50]$ | 6 | 100 | [1](N18/Interval1.lean) |
+| **Total** | **104** | **3,086** | |
 
-All decimal endpoints in the table are exact rationals. The lower bias $3/10$ corresponds to $p=13/20$. The first interior knot on each of the three lowest strips uses a direction polygon adapted to the available margin. This puts more vertices near the most demanding directions. Numerical search was used to choose data. [CertificateData.lean](N18/CertificateData.lean) certifies the enclosures, and [IntervalProof.lean](N18/IntervalProof.lean) connects the integer tests to the integral bound. Lean checks the tables with `decide +kernel`. The [Python checker](check_intervals.py) independently evaluates the finite arithmetic.
+All decimals are exact rationals. The [four new tables](N18/Extension/Data.lean) and [seven original tables](N18/CertificateData.lean) are checked in the Lean kernel. [check_extension.py](check_extension.py) covers the four new intervals independently, and [check_intervals.py](check_intervals.py) covers the original seven. Both read the integer data from Lean. [check_paper.py](check_paper.py) checks the table, worked example and source references and calls both arithmetic checkers.
 
-[TwoThirds.lean](N18/TwoThirds.lean#L18) combines strips 1–4 with the analytic estimate. [CertifiedRange.lean](N18/CertifiedRange.lean#L15) adds strips 5–7. The common endpoint of the analytic and certificate arguments is $p=3/4$. The lower endpoint of the combined argument is $p=13/20$.
+[TwoThirds.lean](N18/TwoThirds.lean#L18) combines the first four original certificates with the analytic estimate. [CertifiedRange.lean](N18/CertifiedRange.lean#L15) adds three more. [Result.lean](N18/Extension/Result.lean#L16) joins these at $p=13/20$ to the four new certificates, whose first endpoint is $p=5/8$.
 
 The [finite score reduction](N18OneBit.lean) and [six-setting example](N18Six.lean) are auxiliary results. The proof for all settings does not rely on that example.
 
 ## What would finish the problem
 
-[CertifiedRange.lean](N18/CertifiedRange.lean) proves both equivalences. A positive solution needs a one-bit law for every remaining $1/2<p<13/20$. A negative solution needs one such $p$, a finite list of tests and real weights with a score strictly higher for the quantum law than for every deterministic one-bit plan. Either conclusion settles the [original question](N18/Problem.lean).
+[Result.lean](N18/Extension/Result.lean#L35) proves both equivalences. A positive solution needs a one-bit law for every remaining $1/2<p<5/8$. A negative solution needs one such $p$, a finite list of tests and real weights with a score strictly higher for the quantum law than for every deterministic one-bit plan. Either conclusion settles the [original question](N18/Problem.lean).
