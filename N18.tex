@@ -7,7 +7,7 @@
 \definecolor{slate}{HTML}{405A68}
 \definecolor{rulegrey}{HTML}{A5BFBC}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdfauthor={Brett Kuprel},pdftitle={One bit for partially entangled qubit pairs from p = 5/8}}
+  pdfauthor={Brett Kuprel},pdftitle={One bit for partially entangled qubit pairs from p = 3/5}}
 \pagestyle{empty}
 \linespread{1.05}
 \setlength{\parindent}{0pt}
@@ -20,11 +20,12 @@
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\proofs}[1]{\par\vfill{\color{rulegrey}\hrule height .5pt}\vspace{3pt}%
   {\footnotesize\color{slate}\raggedright\lead{Lean}\enspace #1\par}}
-\newcommand{\src}[3]{\href{https://github.com/Kuprel/oqm-n18/blob/a31927b3911eddca0e355c0870b3f7afa9a2700b/N18/#1.lean\#L#2}{\lean{#3}}}
+\newcommand{\src}[3]{\href{https://github.com/Kuprel/oqm-n18/blob/2fb419acbff910cfe0b1a4fc44a32350915b42e6/N18/#1.lean\#L#2}{\lean{#3}}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\pp}[1]{\left[#1\right]_+}
 \newcommand{\striprow}[4]{#1 & $#2$ & #3 & #4\\}
+\newcommand{\coupledrow}[4]{C#1 & $#2$ & #3 & #4\\}
 \newcommand{\bandrow}[4]{E#1 & $#2$ & #3 & #4\\}
 \begin{document}
 \color{ink}
@@ -33,7 +34,7 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{3pt}
 \titleline{One bit for partially entangled qubit pairs}
-{\sffamily\bfseries\fontsize{14}{18}\selectfont Exact simulation of projective measurements from \(p=5/8\)\par}
+{\sffamily\bfseries\fontsize{14}{18}\selectfont Exact simulation of projective measurements from \(p=3/5\)\par}
 {\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad
 \href{https://openquantumproblems.com/p/N18}{Open Quantum Problems N18}\quad$\cdot$\quad Revised 19 December 2026\par}
 
@@ -44,7 +45,7 @@ Consider the joint outcomes of two local quantum measurements on the pure state
 \]
 Each observer chooses a finite projective measurement on one qubit. They may share a random seed sampled before the settings are given. Alice may send Bob one bit.
 
-\slab{\lead{Theorem.} For every \(5/8\le p<1\), one bit suffices. For each fixed \(p\) there is a single probability law for the seed and a single protocol reproducing the Born probabilities for every pair of local projective settings, with arbitrary finite outcome sets.}
+\slab{\lead{Theorem.} For every \(3/5\le p<1\), one bit suffices. For each fixed \(p\) there is a single probability law for the seed and a single protocol reproducing the Born probabilities for every pair of local projective settings, with arbitrary finite outcome sets.}
 
 Explicitly, for settings \(P=(P_i)\) and \(R=(R_j)\), Alice computes \(A(\omega,P)\) and a bit \(M(\omega,P)\). Bob computes \(B(\omega,M,R)\). The required equality is
 \[
@@ -58,14 +59,14 @@ Renner and Quintino [2] give a one-bit protocol when
 \[
   \frac{2p(1-p)}{2p-1}\log\frac p{1-p}+2(1-p)\le1 .
 \]
-Their sufficient threshold is approximately \(0.83426\). We lower the sufficient endpoint to \(0.625\). Our comparison concerns the maximum communication per trial. At \(p=1/2\), Toner and Bacon [1] already established sufficiency. The interval \(1/2<p<5/8\) remains unresolved.
+Their sufficient threshold is approximately \(0.83426\). We lower the sufficient endpoint to \(0.6\). Our comparison concerns the maximum communication per trial. At \(p=1/2\), Toner and Bacon [1] already established sufficiency. This theorem leaves \(1/2<p<3/5\) undecided.
 
 \heading{Proof outline}
-A shared seed offers two possible tables of Bob's responses. We control the probability that both fall in any given set. This gives a score bound for finite settings and then a single law for all settings. Eleven exact interval certificates cover \(1/4\le 2p-1\le1/2\). A change in the two sampling laws at low bias extends the \href{https://github.com/Kuprel/oqm-n18/tree/2f28f6d32407a5736b90f9cd7b8f97cc1f214a0a}{previous endpoint of \(13/20\)} to \(5/8\). An analytic overlap bound covers the remaining upper range.
+A shared seed offers two possible tables of Bob's responses. We control the probability that both fall in any given set. This gives a score bound for finite settings and then a single law for all settings. Five new certificates cover \(1/5\le 2p-1\le1/4\) by allowing the two offers to depend on each other. This extends the \href{https://github.com/Kuprel/oqm-n18/tree/95a763aa60366f75311c5b05ef7f6c359ea5cdf5}{previous endpoint of \(5/8\)} to \(3/5\). Eleven earlier certificates and an analytic bound cover the rest of the stated range.
 
-\proofs{\src{Extension/Result}{31}{five_eighths_projective} is the theorem for (1).
+\proofs{\src{Coupled/Result}{33}{three_fifths_projective} is the theorem for (1).
 \src{Projective}{32}{ProjectiveOneBit} fixes the quantifiers.
-\src{Extension/Result}{35}{question_iff_below_five_eighths} isolates the open interval.}
+\src{Coupled/Result}{37}{question_iff_below_three_fifths} isolates the remaining interval.}
 
 \newpage
 \titleline{From finite scores to all settings}
@@ -117,18 +118,18 @@ Each copy is integrated with the full probability average \(\E\), and the two co
 In fact on the north copy the two joint weights are \(\pp{cz+\alpha T'}\) with \(T'\) the north-facing projection, and on the south copy both arguments reverse sign. Thus \(\E(2M)=1\). Split the sphere into the sign cells of the finitely many Bob, pole and conditional directions. Integrating on each cell retains exact output probabilities.
 
 \heading{A sufficient cut inequality}
-Independently draw two labeled cells with fixed laws \(q,e\). For every Alice input \(u\), it suffices that every subset \(A\) of labels satisfy
+Draw two labeled cells with a fixed joint law \(J\). For every Alice input \(u\), it suffices that every subset \(A\) of labels satisfy
 \[
-                       q(A)e(A)\le m_u(A). \tag{5}
+                       J(A,A)\le m_u(A). \tag{5}
 \]
-The left side is the probability that both offered labels belong to \(A\). To prove sufficiency, group a score (3) by \(u\). On each row Alice chooses the highest score among both offers and both of her possible outputs. For a threshold \(t\), let \(A\) contain labels where both output scores are below \(t\). The chosen score falls below \(t\) with probability \(q(A)e(A)\), while the target score does so with probability at least \(m_u(A)\). Summing the finite threshold inequalities bounds expectations. Summing rows and maximizing over seeds gives (3).
+The left side is the probability that both labels belong to \(A\). For independent offers with laws \(q,e\), it equals \(q(A)e(A)\). To prove sufficiency, group a score (3) by \(u\). On each row Alice chooses the highest score among both offers and both of her possible outputs. For a threshold \(t\), let \(A\) contain labels where both output scores are below \(t\). The chosen score falls below \(t\) with probability \(J(A,A)\), while the target score does so with probability at least \(m_u(A)\). Summing the finite threshold inequalities bounds expectations. Summing rows and maximizing over seeds gives (3).
 
 \proofs{\src{Probes}{91}{bornMass_law} gives the joint law. \src{HingeCost}{60}{paired_fee} gives (4) on cells. \src{Offers}{71}{of_offers} proves the score implication. Lean uses radial volume integrals for the spherical averages, with the common radial factor canceled.}
 
 \newpage
-\titleline{Two laws for the interval certificates}
+\titleline{Independent offers on the central intervals}
 
-We prove (5) for \(1/4\le c\le1/2\) by testing integrals. Throughout these pages each of the two copies has its own full sphere average, as on page 3. In particular \(z\) is uniform on \([0,1]\).
+We prove (5) for \(1/4\le c\le1/2\) with independent offers. Throughout these pages each of the two copies has its own full sphere average, as on page 3. In particular \(z\) is uniform on \([0,1]\).
 
 \heading{Moving probability toward the poles}
 Use \(\delta=7/500\) on \([1/4,3/10]\) and \(\delta=0\) on \([3/10,1/2]\). Either works at the join. Put
@@ -223,7 +224,7 @@ The supporting line has distance at least one from the origin. Thus at a given f
 
 \proofs{\src{Extension/Compensated}{42}{fee_at}, \src{Extension/Compensated}{24}{adjusted_total}, \src{Extension/Compensated}{86}{fee_convex}, \src{Extension/Mixture}{41}{pair_mix} and \src{Extension/Sweep}{141}{mean_upper}. Both families use \src{OrbitNodes}{51}{orbit_bound}, \src{Mesh}{88}{disk_aux} and \src{LatitudeMesh}{68}{latitude_upper}.}
 \newpage
-\titleline{Eleven exact interval certificates}
+\titleline{Eleven intervals with independent offers}
 
 \heading{Covering the bias}
 On a closed bias interval \([l,h]\) choose \(d,r>0\) with \(d^2+r^2\le1\), and let \(B_x=x+5\delta/2\). At each endpoint \(c\) use rational \(K,S\) satisfying
@@ -262,13 +263,13 @@ File & Bias interval & Knots & Rows\\ \hline
 \end{tabular}
 \end{center}
 
-\slab{The four new intervals cover \(1/4\le c\le3/10\). The seven remaining intervals reach \(c=1/2\), where the analytic proof begins. Since \(p=(1+c)/2\), the lower endpoint is exactly \(5/8\).}
+\slab{The eleven intervals cover \(1/4\le c\le1/2\), or \(5/8\le p\le3/4\). Pages 9--12 extend this down to \(p=3/5\) using dependent offers. The analytic proof for \(c\ge1/2\) starts on page 13.}
 
 \proofs{\src{Extension/Strip}{37}{tangent_lower}, \src{Extension/Strip}{56}{tangent_upper}, \src{Extension/Strip}{86}{grid_valid} and \src{Extension/Table}{96}{validate} cover entries E4 through E1. See \src{GridValid}{15}{grid_valid} and \src{IntervalProof}{44}{validate} for the original entries.}
 \newpage
 \titleline{How to check an interval}
 
-\heading{The left endpoint}
+\heading{The lower endpoint for independent offers}
 For E4 the bias is in \([0.25,0.255]\). The supporting direction uses \(d=0.254\), \(r=0.967204\). The endpoint values \((K,S)\) in (10) are \((3.578396,0.968255)\) at the left and \((3.526836,0.966942)\) at the right. Start at \((0,0.139702,0)\). The first positive knot is
 \[
           (a,b,d_i)=(0.0115,0.139702,0.0015).
@@ -292,16 +293,170 @@ Lean proves that this comparison implies the real inequality. The Python check e
 
 \proofs{E4 uses \src{Extension/Data}{456}{band4}, \src{Extension/Checks4}{16}{knot4_1} and \src{Extension/Band4}{15}{extend4}. The arithmetic lemmas are \src{NodesCheck}{39}{nodes_checked}, \src{Extension/Integer}{35}{icost_eq}, \src{Extension/Table}{61}{checkEntry_sound} and \src{Table}{35}{table_sound}.}
 \newpage
+\titleline{Coupling the two offers}
+
+\heading{Why allow dependence?}
+We turn to \(1/5\le c\le1/4\). Recall that the target mass on the south copy is \(m_S=M-cz\). Whenever \(|T|\le cz\), this density vanishes. A second offer in that region cannot be selected if the target law is to be attained. The first offer must be able to absorb all such cases. By changing the distribution of the second offer \emph{conditional on the first}, we can change where this constraint is tight.
+
+Write \(r_t=[z-t]_+\). In the notation of page 3, put \(q=(Q,0)\), \(e=(N_c,S_c)\), \(f=(F,0)\), \(h=(0,H)\). The new joint law is
+\[
+               J=q\otimes e+f\otimes h. \tag{11}
+\]
+Here \(q,e\) are its two marginals, and \(f,h\) are signed densities of total mass zero. The following formulas replace those on page 4. Every decimal is exact.
+\[
+\begin{aligned}
+ Q   &=4.51505248z-4.22r_{0.228},\\
+ N_c &=4.31[0.228-z]_++(c-0.2)z,\\
+ S_c &=1-0.009620416(2-z-2r_{0.5})-cz,\\
+ F   &=1.249\bigl(0.80045792990224Q-26.466054024r_{0.287}\\
+     &\hspace{47mm}{}+26.171001544r_{0.327}\bigr),\\
+ H   &=0.72-4.35z+6.325r_{0.2}-2.875r_{0.4}-1.065r_{0.6}+1.685r_{0.8}.
+\end{aligned}
+\]
+
+\heading{Checking the joint law}
+Since \(z\) is uniform, \(\E r_t=(1-t)^2/2\) on \(0\le t\le1\). Substitution gives
+\[
+ \E Q=1,\quad \E N_c=0.11202552+(c-0.2)/2,\quad
+ \E S_c=1-\E N_c,\quad \E F=\E H=0 .
+\]
+To verify the pointwise bounds below it suffices to substitute the two endpoints of the bias interval and \(z=0,0.2,0.228,0.287,0.327,0.4,0.5,0.6,0.8,1\). The functions are affine on each piece in \(z\) and affine in \(c\) at fixed \(z\).
+\[
+ Q,N_c\ge0,\qquad -Q/4\le F\le Q,\qquad S_c+H\ge0,\quad S_c-H/4\ge0.
+\]
+Thus \(J\ge0\). Indeed, for a first latitude \(z_1\) with \(Q(z_1)>0\), the conditional density of the second offer at \(z_2\) is \(N_c(z_2)\) in the north and
+\[
+                 S_c(z_2)+\frac{F(z_1)}{Q(z_1)}H(z_2)
+\]
+in the south. The latter is a convex combination of the two nonnegative functions just checked. At \(Q=0\) we have \(F=0\). Integrating the four densities over the sign cells gives exactly (11) on the finite labels.
+
+\proofs{\src{Coupled/Laws}{17}{Q}, \src{Coupled/Laws}{18}{N}, \src{Coupled/Laws}{19}{S}, \src{Coupled/Laws}{20}{F} and \src{Coupled/Laws}{22}{H} give the densities. See \src{Coupled/Laws}{74}{meanQ}, \src{Coupled/Laws}{79}{meanN}, \src{Coupled/Laws}{85}{meanS}, \src{Coupled/Laws}{91}{meanF}, \src{Coupled/Laws}{97}{meanH}, \src{Coupled/Positive}{28}{F_bounds}, \src{Coupled/Positive}{65}{S_bounds} and \src{Coupled/Cut}{73}{draw_pos}.}
+
+\newpage
+\titleline{A second coordinate for the cut}
+
+\heading{Reducing the joint probability}
+For a set \(A\) of labels, take \(a=q(A)\) and \(v=f(A)\). By (11),
+\[
+ J(A,A)=a e(A)+v h(A).
+\]
+Applying \(-q/4\le f\le q\) on both \(A\) and its complement gives
+\[
+ 0\le a\le1,\qquad \ell(a)=\max(-a/4,a-1)\le v\le
+           \min(a,(1-a)/4)=u_*(a).
+\]
+For the cut inequality (5) it suffices to find \(b,g\) for each such pair satisfying
+\[
+\begin{aligned}
+ L_c(a,v,b,g)&=\E\bigl([M+cz-aN_c-bQ-gF]_+\\
+             &\hspace{19mm}{}+[M-cz-aS_c-vH]_+\bigr)\\
+             &\le (1-a)(1-b)+vg .
+\end{aligned}\tag{12}
+\]
+Indeed integrate the two arguments of the positive parts over \(A^c\) on their respective copies. Using the total masses on page 9, the result is
+\[
+  (1-a)(1-b)+vg+J(A,A)-m_u(A).
+\]
+Taking positive parts and integrating over both entire copies can only increase this sum. Thus (12) implies \(J(A,A)\le m_u(A)\) for every \(A\).
+
+\heading{Interpolating on the polygon}
+Each knot \((a_i,b_i,g_i,d_i)\) certifies (12) with a reserve of \(d_i^2\) subtracted from the right side. Use the same \(b_i,g_i\) for both \(v_i=\ell(a_i)\) and \(v_i=u_*(a_i)\). The left side is convex in the four variables \(a,v,b,g\). The right side is affine in \(v\) alone, so this covers the vertical interval at \(a_i\).
+
+The boundary lines change at \(a=1/5,4/5\). Include both values as knots. Along either boundary between consecutive knots \(i,j\), interpolate \(a,v,b,g\) linearly. We require
+\[
+   (a_j-a_i)(b_j-b_i)+(v_j-v_i)(g_j-g_i)\le(d_i+d_j)^2 . \tag{13}
+\]
+As on page 4, the difference between the interpolated right side and the right side at the interpolated point is the left side of (13) times the product of the two weights. For weights \(x,y\) the reserve therefore leaves at least \((xd_i-yd_j)^2\). The interpolated \(b,g\) are common to both boundaries, so convexity in \(v\) fills the region between them.
+
+\slab{At \(a=0\) one has \(v=0\). Start with \(b=0.5828c\), \(g=-0.14c\), \(d=0\). At the breakpoints on page 9 one checks \(0.5828Q-0.14F\le2z\). Both arguments in (12) are then nonnegative, and the left side equals \(1-b\).}
+
+\proofs{\src{Coupled/Cut}{21}{coord}, \src{Coupled/Cut}{48}{cut}, \src{Coupled/Cut}{80}{pair_offers} and \src{Coupled/Test}{74}{of_average} give the reduction. See \src{Coupled/Chord}{45}{vertical}, \src{Coupled/Chord}{63}{along}, \src{Coupled/Chord}{87}{Knot.segment} and \src{Coupled/Start}{28}{start}.}
+
+\newpage
+\titleline{The last cuts and the spherical estimate}
+
+\heading{Two caps for \(0.992\le a\le1\)}
+Set \(\epsilon=1-a\), \(b=1-1.8\epsilon\), \(g=0.08\epsilon\). On either boundary \(v=k\epsilon\) with \(k=-1\) or \(1/4\). Using \(W=1-z/2-r_{0.5}\) from page 5, put
+\[
+ \begin{aligned}
+ R_N&=Q+N_c-cz-1+0.02W,&R_S&=S_c+cz-1+0.02W,\\
+ U&=N_{0.25}+1.8Q-0.08F-125R_N,&V&=S_{0.2}-kH-125R_S .
+ \end{aligned}
+\]
+Both \(R_N,R_S\) are independent of \(c\). At the ten latitudes on page 9 one checks \(R_N,R_S\ge0\) and \(U,V\le j,\ U+V\le j+r\) for the following triples.
+\[
+          (k,j,r)=(-1,1.61,0.75),\qquad (1/4,1.59,0.89).
+\]
+These inequalities extend linearly between the latitudes. Put \(A=M-1+0.02W\). The arguments in (12) are at most \(A+\epsilon U,A+\epsilon V\) respectively, since \(125\epsilon\le1\), \(N_c\le N_{0.25}\) and \(S_c\le S_{0.2}\). With \(X=|w\cdot\lambda|\) as on page 5, put \(Y=s^2(X-1)\). The projection bound there gives \(A\le\max(Y,-0.73)\) since \(c^2/2\ge0.02\) and \(cz\le1/4\).
+
+The constant branch contributes nothing as \(j\epsilon<0.73\). Bounding the larger argument and their sum gives
+\[
+ [Y+\epsilon U]_++[Y+\epsilon V]_+\le[Y+\epsilon j]_++[Y+\epsilon r]_+ .
+\]
+Indeed the sum of two positive parts is the maximum of zero, the individual arguments and their sum. Since \(X\) is uniform, the upper bound has mean
+\[
+  \frac{\epsilon^2(j^2+r^2)}{2s^2}\le \epsilon^2(1.8+0.08k)=(1-a)(1-b)+vg
+\]
+by \(s^2\ge15/16\). This proves (12) on both boundaries and hence throughout the tail.
+
+\heading{Restoring convexity at smaller cuts}
+For \(|a|,|v|,|b|,|g|\le1\), add the following correction to the integrand of (12).
+\[
+      P=20r_{0.228}+60r_{0.287}+60r_{0.327}+r_{0.5}
+                         +10\sum_{i=1}^4 r_{i/5}.
+\]
+Split the first three terms onto the north copy and the rest onto the south copy. Each coefficient dominates the absolute jump of slope at its breakpoint in the corresponding threshold subtracted from \(M\). Adding the correction to both branches of each maximum thus gives a convex function of \((z,T)\) at fixed bias. Its added mean is \(40.92378\). Every latitude grid contains all eight breakpoints, so the trapezoid sum for \(P\) is exactly its mean. We can cancel it after applying the spherical estimate of page 6.
+
+\proofs{\src{Coupled/Heights}{26}{cap_heights}, \src{Coupled/Point}{27}{tail_point}, \src{Coupled/Tail}{8}{cap_bound}, \src{Coupled/Tail}{40}{tail}, \src{Coupled/Penalty}{107}{meanPenalty}, \src{Coupled/Convex}{42}{fee_convex} and \src{Coupled/Sweep}{137}{mean_upper}.}
+
+\newpage
+\titleline{Five certificates for the coupled law}
+
+\heading{Verifying a whole interval}
+At each knot fix \(a,d_i\) and one of the two endpoints \(v\). Interpolate \(b,g\) affinely in \(c\). The two thresholds in (12) are affine in \(c,b,g\) at fixed \(z\). As on page 7, use an affine upper bound for \(s\) from the second inequality in (10). The paired sum is convex in the thresholds, \(cz\) and the projections, and nondecreasing in the transverse amplitude. Thus checking the two bias endpoints suffices. Inequality (13) also interpolates since the \(a,v\) coordinates and reserves are fixed. Each knot needs four comparisons per Alice vertex.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{rcrr}
+\hline
+File & Bias interval & Knots & Rows\\ \hline
+\coupledrow{1}{[0.2000,0.2075]}{30}{3108}
+\coupledrow{2}{[0.2075,0.2160]}{27}{2808}
+\coupledrow{3}{[0.2160,0.2260]}{24}{2464}
+\coupledrow{4}{[0.2260,0.2370]}{22}{2136}
+\coupledrow{5}{[0.2370,0.2500]}{21}{1984}
+\hline
+& Total & 124 & 12,500\\ \hline
+\end{tabular}
+\end{center}
+
+\heading{Computing a row}
+For a latitude and direction vertex, put \(X=tz\) and \(B\) equal to the upper bound on \(shy\) in (8). Let \(L=cz\) and let \(W_*\) be either \(aN_c+bQ+gF-cz\) or \(aS_c+vH+cz\). For \(D_*=\max(L,W_*)\), splitting at \(X=D_*\) gives
+\[
+\begin{aligned}
+ &\sum_{i=0}^{n-1}\sum_{\pm}[\max(|X\pm BY_i|,L)-W_*]_+\\
+ &=2n\bigl([L-W_*]_++[X-D_*]_+\bigr)
+     +\sum_i[BY_i-|X-D_*|]_++\sum_i[BY_i-X-D_*]_+ .
+\end{aligned}
+\]
+The last two sums each use an initial segment of the decreasing nodes. A verified binary search finds each sum using the node counts and partial sums. Lean scales densities by \(10^{36}\) and costs by \(10^{42}\) before summing over the grid.
+
+\heading{The first knot at \(p=3/5\)}
+At \(c=0.2\) the first positive knot is \((a,b,g,d_i)=(0.006,0.11656,-0.028,0.001312)\). Its \(v\) endpoints are \(-0.0015,0.006\). It uses \(n=256\), 219 latitude vertices and 122 direction vertices, giving \(488\) rows across the two biases. The next knot here is \((0.009,0.124402,-0.024064,0.004667)\). The larger left side of (13) is \(0.000035334\), below \(0.000035748441\). Each chain reaches \(a=0.992\), where page 11 takes over. This completes the extension to \(c=1/5\).
+
+\proofs{\src{Coupled/Edge}{105}{grid_valid}, \src{Coupled/Angular}{47}{pairPart_eq}, \src{Coupled/Prefix}{106}{Rule.query_eq}, \src{Coupled/Rows}{97}{Rule.entry_sound}, \src{Coupled/Slab}{90}{check_line}, \src{Coupled/Bounds1}{20}{line1_1}, \src{Coupled/Initial1}{12}{costs1_1}, \src{Coupled/Chain}{76}{finish_chain} and \src{Coupled/Band1}{11}{coupled1}.}
+
+\newpage
 \titleline{The analytic part of the proof}
 
 \heading{An overlap test}
-We now prove (5) for \(1/2\le c<1\). Change the first offer to \((q_N,q_S)=(2z,0)\). Write
+With independent offers we now prove (5) for \(1/2\le c<1\). Change the first offer to \((q_N,q_S)=(2z,0)\). Write
 \[
  m=cq+R,\qquad R=\pp{|T|-cz}
 \]
 where the same \(R\) occurs on each copy. Thus \(2\E R=1-c\). Let \(e\) be a second probability law and \(H\ge0\) such that \(R\le e+Hq\) on both copies. For each \(0<a<1\) it suffices to find an integrable, possibly signed function \(g\), common to both copies, satisfying
 \[
- 2\E g\ge H,\qquad ag\le R,\qquad (1-a)g\le e+Hq-R . \tag{11}
+ 2\E g\ge H,\qquad ag\le R,\qquad (1-a)g\le e+Hq-R . \tag{14}
 \]
 Indeed take \(a=q(A)\). Multiply the first pointwise inequality by \(1-a\) on \(A\) and the second by \(a\) off \(A\). Adding their integrals gives
 \[
@@ -325,7 +480,7 @@ The total mass is
 \[
   2\,\frac{81/100+1-2c^2/3}{9/5}-c+\frac{(13/60)^2}{2}-H\ \le\ 1 ,
 \]
-by substitution at \(1/2\) and monotonicity. Add any missing mass to obtain a probability law \(e\). Then \(e+Hq\ge V\). Page 10 constructs \(g\) with the stronger upper bound \((1-a)g\le V-R\).
+by substitution at \(1/2\) and monotonicity. Add any missing mass to obtain a probability law \(e\). Then \(e+Hq\ge V\). Page 14 constructs \(g\) with the stronger upper bound \((1-a)g\le V-R\).
 
 \proofs{\src{Tilted}{16}{tilted_cut}, \src{Room}{43}{room_envelope}, \src{BudgetCaps}{17}{deduction_le}, \src{BudgetCaps}{47}{total_budget} and \src{AnalyticRange}{16}{offer_wedge}.}
 
@@ -355,14 +510,14 @@ Take \(w,X\) as on page 5. Set
 \[
  g=\frac{\eta}{a}C_{ak}-\frac{\eta}{1-a}\pp{X-1+(1-a)k}.
 \]
-The cap average gives \(2\E g\ge\eta k^2\) and clearly \(ag\le R\). If \(R=0\), then \(g\le0\). Otherwise \((1-a)g\le\eta(1-X)\le J-|T|=V-R\), using \(st+c^2|u_z|z\le B\) and the decomposition of \(T\) on page 5. This proves (11).
+The cap average gives \(2\E g\ge\eta k^2\) and clearly \(ag\le R\). If \(R=0\), then \(g\le0\). Otherwise \((1-a)g\le\eta(1-X)\le J-|T|=V-R\), using \(st+c^2|u_z|z\le B\) and the decomposition of \(T\) on page 5. This proves (14).
 
 \proofs{\src{WedgeData}{48}{wedge_data}, \src{Tradeoff}{36}{along_rate}, \src{Tradeoff}{65}{transverse_rate}, \src{Mutual}{47}{sharedClip_total}, \src{SharedBound}{75}{shared_pointwise} and \src{Compensation}{81}{common_exists}.}
 
 \newpage
 \titleline{The upper range \(31/50<c<1\)}
 
-Use the same first law and remainder as on page 9. Retain \(B^2=s^2+c^2z^2\), and now set
+Use the same first law and remainder as on page 13. Retain \(B^2=s^2+c^2z^2\), and now set
 \[
  J=\frac{p^2+B^2}{2p},\quad V=J-cz,\quad
  H=\frac{(1-c)(14+5c)}{36(1+c)} .
@@ -395,7 +550,7 @@ Use \(R=\sum_\alpha\pi_\alpha|w_\alpha\cdot\lambda|-cz\) from (4). For either \(
  2\E[Rd]=\frac{2-3c+c^3+c(1-c)^2u_z^2}{8s^2}
  \ge\frac{(1-c)(2+c)}{8(1+c)} .
 \]
-Thus \(2\E g\ge 4\E[Rd]-(1-c)/9\ge H\). The pointwise bounds imply (11) for every cut. This finishes the analytic range and hence the theorem.
+Thus \(2\E g\ge 4\E[Rd]-(1-c)/9\ge H\). The pointwise bounds imply (14) for every cut. This finishes the analytic range and hence the theorem.
 
 \proofs{\src{Cubic}{71}{margin_bounds}, \src{Score}{39}{reserve_total}, \src{Budget}{39}{margin_total}, \src{Budget}{58}{budget_bound}, \src{Sharpen}{88}{improved} and \src{AnalyticRange}{69}{three_quarters}.}
 
@@ -409,17 +564,16 @@ For completeness take \(p=1/2\). Two independent uniform directions suffice. The
 \]
 This is the positive-part test with both offers uniform and \(b=a\). It proves the known endpoint within the same model.
 
-\slab{\lead{Remaining question.} A positive answer to N18 now requires a simultaneous law for every \(1/2<p<5/8\). A negative answer is equivalent to a strict violation of (3) by a finite list of tests for one such \(p\). The number \(5/8\) is a sufficient threshold. We make no claim of optimality.}
+\slab{\lead{Remaining question.} A positive answer to N18 requires a simultaneous law for every \(1/2<p<3/5\). A negative answer is equivalent to a strict violation of (3) by a finite list of tests for one such \(p\). The number \(3/5\) is a sufficient threshold. We make no claim of optimality.}
 
 \heading{How to check the result}
-The \href{https://github.com/Kuprel/oqm-n18/tree/a31927b3911eddca0e355c0870b3f7afa9a2700b}{proof source at commit \lean{a31927b}} pins Lean and Mathlib to 4.33.0. Each page links to the corresponding source declarations. From the project root run
+The \href{https://github.com/Kuprel/oqm-n18/tree/2fb419acbff910cfe0b1a4fc44a32350915b42e6}{proof source at commit \lean{2fb419a}} pins Lean and Mathlib to 4.33.0. Each page links to the corresponding source declarations. From the project root run
 \begin{quote}\ttfamily
 lake exe cache get\\
 ./verify.sh\\
-python3 -B check\_intervals.py\\
-python3 -B check\_extension.py
+python3 -B check\_paper.py
 \end{quote}
-The shell script builds the library, checks axiom dependencies including private declarations, checks coverage of kernel replay and runs finite score tests. The permitted axioms are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The two independent Python checks use the standard library and read the data in the Lean files. They check all 104 positive knots and 3,086 rows on page 7. The geometric and interpolation arguments are proved in Lean. The finite six-setting example in the source is separate from the interval theorem.
+The shell script builds the library, checks axiom dependencies including private declarations, checks coverage of kernel replay and runs finite score tests. The permitted axioms are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The manuscript check calls three standard-library Python scripts that read the Lean data. They verify all 228 positive knots and 15,586 rows on pages 7 and 12. The geometric and interpolation arguments are proved in Lean. The finite six-setting example in the source is separate from the interval theorem.
 
 \heading{References}
 {\small
@@ -432,5 +586,5 @@ The shell script builds the library, checks axiom dependencies including private
 \lead{AI use.} Brett Kuprel directed the project. OpenAI Codex was the only AI tool used. It searched the literature, developed the arguments and certificates, wrote the Lean proofs, verification scripts and manuscript, and ran the checks. Independent review is pending.\par}
 
 \proofs{\src{Maximal}{114}{maximally_entangled_projective} gives the endpoint.
-\src{Extension/Result}{16}{five_eighths} covers spin tests, and \src{Extension/Result}{44}{not_question_iff_five_eighths_witness} gives the finite obstruction criterion.}
+\src{Coupled/Result}{16}{three_fifths} covers spin tests, and \src{Coupled/Result}{46}{not_question_iff_three_fifths_witness} gives the finite obstruction criterion.}
 \end{document}

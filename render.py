@@ -52,7 +52,8 @@ def main():
         "Result and model", "Projective settings and compactness", "Steering and selection",
         "Proposal laws", "Small and large cuts", "Spherical bounds",
         "Certificate data", "Arithmetic checks",
-        "Analytic overlap", "Clipped projections", "The upper range", "Scope and verification",
+        "Coupled offers", "The two cut coordinates", "Cap and convexity bounds",
+        "Coupled certificates", "Analytic overlap", "Clipped projections", "The upper range", "Scope and verification",
     ]
     writer = PdfWriter()
     for i, (page, title) in enumerate(zip(pdf.pages, titles, strict=True), 1):
@@ -74,7 +75,7 @@ def main():
             if (left.extract_text() != right.extract_text() or left.mediabox != right.mediabox
                     or left.get_contents().get_data() != right.get_contents().get_data()):
                 raise SystemExit(f"Typeset text or drawing commands changed on page {i}")
-        print("Checked all twelve pages and their Lean links against a fresh build.")
+        print("Checked all sixteen pages and their Lean links against a fresh build.")
     else:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data.getvalue())
