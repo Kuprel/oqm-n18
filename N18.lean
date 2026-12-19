@@ -6,7 +6,7 @@ import N18.NodesCheck
 import N18.Projective
 import N18.Range
 import N18.Table
-import N18.ThreeQuarters
+import N18.AnalyticRange
 import N18.TwistCover
 import N18OneBit
 import N18Six

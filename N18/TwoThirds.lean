@@ -3,7 +3,7 @@ import N18.Interval2
 import N18.Interval3
 import N18.Interval4
 import N18.Projective
-import N18.ThreeQuarters
+import N18.AnalyticRange
 
 /-!
 # One-bit simulation from two thirds upwards
