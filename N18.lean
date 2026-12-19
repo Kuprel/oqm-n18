@@ -1,6 +1,7 @@
 import N18.CertifiedRange
 import N18.CrossOffers
 import N18.Cuts
+import N18.Extension.Result
 import N18.Maximal
 import N18.NodesCheck
 import N18.Projective

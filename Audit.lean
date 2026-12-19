@@ -4,11 +4,19 @@ import N18
 #check N18.maximally_entangled_projective
 #check N18.simulation
 #check N18.three_quarters
+#check N18.five_eighths
+#check N18.five_eighths_projective
+#check N18.question_iff_below_five_eighths
+#check N18.not_question_iff_five_eighths_witness
 #check N18.certified_range
 #check N18.certified_projective
 #check N18.two_thirds_projective
 #check N18.question_iff_remaining
 #check N18.not_question_iff_witness
+#print axioms N18.five_eighths
+#print axioms N18.five_eighths_projective
+#print axioms N18.question_iff_below_five_eighths
+#print axioms N18.not_question_iff_five_eighths_witness
 #print axioms N18.certified_range
 #print axioms N18.certified_projective
 #print axioms N18.two_thirds_projective

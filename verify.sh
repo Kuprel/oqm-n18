@@ -9,7 +9,7 @@ printf '%s\n' "$audit"
 replay=$(lake env leanchecker -v N18 N18OneBit N18Six 2>&1) || { printf '%s\n' "$replay" >&2; exit 1; }
 printf '%s\n' "$replay"
 count=0
-for source in N18.lean N18/*.lean N18OneBit.lean N18Six.lean; do
+for source in N18.lean N18/*.lean N18/Extension/*.lean N18OneBit.lean N18Six.lean; do
     module=$(printf '%s' "${source%.lean}" | tr / .)
     if ! printf '%s\n' "$audit" | grep -Fxq "auditing $module" ||
        ! printf '%s\n' "$replay" | grep -Fxq "replaying $module"; then

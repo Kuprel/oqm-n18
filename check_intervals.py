@@ -49,9 +49,9 @@ def angles():
     return result
 
 
-def polygons():
+def polygons(data=DATA):
     result = {}
-    for name, body in re.findall(r"def (\w+) : Polygon where(.*?)spans :=", DATA, re.S):
+    for name, body in re.findall(r"def (\w+) : Polygon where(.*?)spans :=", data, re.S):
         coords = numbers(body)
         pts = list(zip(coords[::2], coords[1::2]))
         require(len(coords) % 2 == 0 and pts[0][0] == 0 and pts[-1][0] == D, name)
