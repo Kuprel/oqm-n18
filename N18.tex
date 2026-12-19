@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{E5F3F0}
+\definecolor{slate}{HTML}{405A68}
+\definecolor{rulegrey}{HTML}{A5BFBC}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={Brett Kuprel},pdftitle={One bit for partially entangled qubit pairs from p = 13/20}}
+\pagestyle{empty}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\heading}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\slab}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proofs}[1]{\par\vfill{\color{rulegrey}\hrule height .5pt}\vspace{3pt}%
+  {\footnotesize\color{slate}\raggedright\lead{Lean}\enspace #1\par}}
+\newcommand{\src}[3]{\href{https://github.com/Kuprel/oqm-n18/blob/9082cf3fa4d707a97e18838f02d927606045b373/N18/#1.lean\#L#2}{\lean{#3}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pp}[1]{\left[#1\right]_+}
+\newcommand{\striprow}[4]{#1 & $#2$ & #3 & #4\\}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\titleline{One bit for partially entangled qubit pairs}
+{\sffamily\bfseries\fontsize{14}{18}\selectfont Exact simulation of projective measurements from \(p=13/20\)\par}
+{\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad
+\href{https://openquantumproblems.com/p/N18}{Open Quantum Problems N18}\quad$\cdot$\quad 18 December 2026\par}
+
+Consider the joint outcomes of two local quantum measurements on the pure state
+\[
+  |\psi_p\rangle=\sqrt p\,|00\rangle+\sqrt{1-p}\,|11\rangle ,
+  \qquad 1/2\le p<1 .
+\]
+Each observer chooses a finite projective measurement on one qubit. They may share a random seed sampled before the settings are given. Alice may send Bob one bit.
+
+\slab{\lead{Theorem.} For every \(13/20\le p<1\), one bit suffices. For each fixed \(p\) there is a single probability law for the seed and a single protocol reproducing the Born probabilities for every pair of local projective settings, with arbitrary finite outcome sets.}
+
+Explicitly, for settings \(P=(P_i)\) and \(R=(R_j)\), Alice computes \(A(\omega,P)\) and a bit \(M(\omega,P)\). Bob computes \(B(\omega,M,R)\). The required equality is
+\[
+ \Pr\{A(\omega,P)=i,\ B(\omega,M(\omega,P),R)=j\}
+   =\langle\psi_p|P_i\otimes R_j|\psi_p\rangle . \tag{1}
+\]
+For each fixed input the functions are measurable in \(\omega\). We make no assumption of a distribution on settings. The existence proof uses compactness and gives no algorithm for sampling the global law or guarantee of joint measurability in seed and setting.
+
+\heading{What changes for N18}
+Renner and Quintino [2] give a one-bit protocol when
+\[
+  \frac{2p(1-p)}{2p-1}\log\frac p{1-p}+2(1-p)\le1 .
+\]
+Their sufficient threshold is approximately \(0.83426\). We lower the sufficient endpoint to \(0.65\). Our comparison concerns the maximum communication per trial. At \(p=1/2\), Toner and Bacon [1] already established sufficiency. The interval \(1/2<p<13/20\) remains unresolved.
+
+\heading{Proof outline}
+A shared seed offers two possible tables of Bob's responses. We control the probability that both fall in any given set. This gives a score bound for finite settings and then a single law for all settings. Seven exact interval certificates apply on \(3/10\le 2p-1\le1/2\) and an analytic overlap bound covers the rest.
+
+\proofs{\src{CertifiedRange}{28}{certified_projective} is the theorem for (1).
+\src{Projective}{32}{ProjectiveOneBit} fixes the quantifiers.
+\src{CertifiedRange}{33}{question_iff_remaining} isolates the open interval.}
+
+\newpage
+\titleline{From finite scores to all settings}
+
+\heading{Spin probabilities}
+Put \(c=2p-1\), \(s=2\sqrt{p(1-p)}=\sqrt{1-c^2}\), \(D=\operatorname{diag}(s,-s,1)\) and let \(e_z\) be the north pole. Write \(\sigma\) for the three Pauli matrices. A spin measurement along a unit vector \(u\) has effects \((I+\alpha\,u\cdot\sigma)/2\) for \(\alpha=\pm1\). Expanding (1) for directions \(u,v\) gives
+\[
+ P_p(\alpha,\beta\mid u,v)=
+ \frac{1+\alpha c u_z+\beta c v_z+\alpha\beta\, Du\cdot v}{4} . \tag{2}
+\]
+The minus sign in the middle entry of \(D\) comes from the two imaginary Pauli factors. In particular both local marginals are fixed by (2).
+
+Any nontrivial projector on \(\mathbb C^2\) has trace one and is a rank-one spin projector, by the Pauli expansion and idempotence. Orthogonality and completeness leave only the complementary projector and possible zero effects. If the only nonzero projector is the identity, merge the two outcomes of any spin measurement. Thus a local relabeling on each side converts one simultaneous spin protocol into (1).
+
+\heading{A finite score criterion}
+A test \(t=(u,v,\alpha,\beta)\) asks for a particular pair of outputs. For a deterministic plan \(\omega\), write \(V_t(\omega)\) for the indicator that the plan passes that test. The plan assigns an output and a message to each \(u\), and a reply to each \((m,v)\). We claim it suffices to prove
+\[
+ \sum_i w_i P_p(t_i)\ \le\ \max_\omega\sum_i w_i V_{t_i}(\omega) \tag{3}
+\]
+for every finite list of tests and all real weights. We allow signed weights and keep the two outcomes in the test. An individual plan can signal from Alice to Bob.
+
+For a fixed list the vectors \((V_{t_i}(\omega))_i\) form a finite set. Separation of its convex hull proves the claim for that list, since a separating functional would violate (3). A convex combination realizing the target gives a finitely supported law on full plans, extending partial tables arbitrarily.
+
+\heading{A single shared law}
+The space of plans is a compact Hausdorff product of finite discrete spaces. A test event is clopen because it depends on finitely many coordinates. Its probability is a continuous functional on the compact space of probability laws with the weak topology. Each test thus gives a closed constraint. All finite intersections are nonempty by (3), so one law satisfies every test. Coordinate evaluation gives the required measurability. Conversely, integrating a score under a simultaneous protocol implies (3).
+
+\proofs{\src{Quantum}{229}{joint_spin}, \src{Quantum}{170}{grouping} and \src{Projective}{67}{all_projective} justify the measurement model.
+\src{Dual}{115}{oneBit_iff_bellBound} includes separation and \src{Compact}{85}{of_finite_menus} applies compactness.}
+
+\newpage
+\titleline{The two offers}
+
+\heading{Generating a target distribution}
+Fix finite sets of directions. Let \(\lambda\) be uniform on the unit sphere and write \(\E\) for this average. For each \(\alpha\), the conditional Bloch direction and the outcome probability are
+\[
+ w_\alpha=\frac{ce_z+\alpha Du}{1+\alpha c u_z},\qquad
+ \pi_\alpha=\frac{1+\alpha c u_z}{2}.
+\]
+The numerator has norm \(1+\alpha c u_z>0\). With \(\pp{x}=\max(x,0)\), the density \(4\pp{w_\alpha\cdot\lambda}\) integrates to one. Under this density the sign of \(v\cdot\lambda\) has mean \(w_\alpha\cdot v\). Indeed \(\E[\lambda\,\operatorname{sign}(v\cdot\lambda)]=v/2\) by symmetry, and the even part of the density contributes zero. Multiplying by \(\pi_\alpha\) gives (2).
+
+Keep the same underlying sphere and use two labeled copies \(N,S\). Orient the line through \(\lambda\) north or south according to the label, then take the sign of the oriented projection on \(v\). Ties have zero area. Put
+\[
+ z=|\lambda_z|,\quad T=Du\cdot\lambda,\quad M=\max(|T|,cz).
+\]
+Each copy is integrated with the full probability average \(\E\), and the two contributions are added. Summing the conditional masses over \(\alpha\) gives
+\[
+             m_N=M+cz,\qquad m_S=M-cz . \tag{4}
+\]
+In fact on the north copy the two joint weights are \(\pp{cz+\alpha T'}\) with \(T'\) the north-facing projection, and on the south copy both arguments reverse sign. Thus \(\E(2M)=1\). Split the sphere into the sign cells of the finitely many Bob, pole and conditional directions. Integrating on each cell retains exact output probabilities.
+
+\heading{A sufficient cut inequality}
+Independently draw two labeled cells with fixed laws \(q,e\). For every Alice input \(u\), it suffices that every subset \(A\) of labels satisfy
+\[
+                       q(A)e(A)\le m_u(A). \tag{5}
+\]
+The left side is the probability that both offered labels belong to \(A\). To prove sufficiency, group a score (3) by \(u\). On each row Alice chooses the highest score among both offers and both of her possible outputs. For a threshold \(t\), let \(A\) contain labels where both output scores are below \(t\). The chosen score falls below \(t\) with probability \(q(A)e(A)\), while the target score does so with probability at least \(m_u(A)\). Summing the finite threshold inequalities bounds expectations. Summing rows and maximizing over seeds gives (3).
+
+\proofs{\src{Probes}{91}{bornMass_law} gives the joint law. \src{HingeCost}{60}{paired_fee} gives (4) on cells. \src{Offers}{71}{of_offers} proves the score implication. Lean uses radial volume integrals for the spherical averages, with the common radial factor canceled.}
+
+\newpage
+\titleline{An integral test for all cut masses}
+\heading{The range \(3/10\le c\le1/2\)}
+Take the following two densities, using the convention of (4).
+\[
+ Q=\min\{(c+1/c)z,\,1+cz\},\qquad
+ (q_N,q_S)=(Q,0),\qquad(e_N,e_S)=(1+cz-Q,1-cz).
+\]
+The first branch of \(Q\) holds up to \(z=c\). Integration in uniform \(z\in[0,1]\) gives \(\E Q=1\), and the sum over both offers is two. Both laws are nonnegative and independent of \(u\).
+
+For each \(a\in[0,1]\) we seek a real \(b\) with
+\[
+ L(a,b)=\E\sum_{j=N,S}\pp{m_j-ae_j-bq_j}\le(1-a)(1-b). \tag{6}
+\]
+Take \(a=q(A)\). Integrating the arguments of the positive parts on the complement of \(A\) gives \((1-a)(1-b)+ae(A)-m_u(A)\). This proves (5). Positive parts of cell integrals are bounded by integrals of positive parts, so the continuous estimate suffices for the finite cells.
+
+\heading{Interpolating in \(a\)}
+A knot \((a_i,b_i,d_i)\) certifies (6) with the additional term \(d_i^2\) on the left. The initial knot has \(a_0=d_0=0\) and \(0\le b_0\le 2c^2/(1+c^2)\), so \(b_0 Q\le2cz\le m_N\). The positive parts then integrate to \(1-b_0\). Between consecutive knots linearly interpolate \(a,b\). Convexity of \(L\) suffices when
+\[
+        (a_{i+1}-a_i)(b_{i+1}-b_i)\le (d_i+d_{i+1})^2 . \tag{7}
+\]
+Indeed, for weights \(x,y\ge0\), \(x+y=1\), the interpolated right hand side exceeds the required one by \(xy\,\Delta a\,\Delta b\), while \(xd_i^2+yd_{i+1}^2-xy(d_i+d_{i+1})^2=(xd_i-yd_{i+1})^2\).
+
+\heading{The end of the interval}
+For \(1-a\le c/2\) take \(r=(1-a)/(1+c)\), \(b=a+2cr\). Let \(t=\sqrt{1-c^2u_z^2}\), \(w=(u_x,-u_y,su_z)/t\) and \(X=|w\cdot\lambda|\). Then \(T=st\,w\cdot\lambda+c^2u_z\lambda_z\). Using \(s^2\le st\le(s^2+t^2)/2\) and \(2|u_z|z\le u_z^2+z\) gives
+\[
+ |T|\le1-s^2(1-X)-\tfrac12 c^2(1-z).
+\]
+Since \(Q\ge(1+c)z\), the north argument in (6) is at most the south argument \(M-a-(1-a)cz\). The branch \(M=cz\) gives no excess. The displayed bound and \(1-a\le c/2\) bound each positive part by \(s^2\pp{X-1+r}\). Their total average is at most \(s^2r^2=(1-a)(1-b)\).
+
+\proofs{\src{LatitudeDraw}{46}{slope_sum}, \src{HingeTest}{61}{of_balance}, \src{Knots}{9}{first_valid}, \src{HingeChord}{59}{Knot.segment}, \src{PoleGap}{12}{pole_gap} and \src{SmallTail}{43}{balance_tail}.}
+
+\newpage
+\titleline{Bounding a whole sphere by finite sums}
+
+\heading{The quantity evaluated at a knot}
+Fix \(0\le a\le b\le1\). For real \(T\), put \(M=\max(|T|,cz)\) and write
+\[
+ f(c,K,z,T)=\pp{M-a-(1-a)cz}
+    +\pp{M-a+(1-a)cz-(b-a)\min(Kz,1+cz)} .
+\]
+At \(K=c+1/c\) this is the integrand of (6). It is even and convex in \(T\), nonincreasing in \(K\), and jointly convex in \((cz,Kz,T)\) with \(a,b\) fixed. These facts follow by taking maxima of affine functions, using \(b-a\ge0\).
+
+Put \(t=|u_z|\), \(h=\sqrt{1-t^2}\) and \(y=\sqrt{1-z^2}\). After averaging over longitude, one may use \(T=tz+shy\cos\phi\) with \(\phi\) uniform on a full circle. For a chosen integer \(n>0\) use upper bounds
+\[
+ Y_i\ \ge\ \frac{\cos((2i+1)\gamma)}{\cos\gamma},\qquad
+ \gamma=\frac{\pi}{4n},\qquad 0\le i<n .
+\]
+With \(S\ge s\), an upper bound on the longitude average is
+\[
+ F(z,y,t,h)=\frac1{2n}\sum_{i=0}^{n-1}
+ \bigl(f(c,K,z,tz+ShyY_i)+f(c,K,z,tz-ShyY_i)\bigr). \tag{8}
+\]
+Indeed, the regular polygon with \(4n\) vertices at angles \((2i+1)\gamma\) and radius \(\sec\gamma\) contains the circle. Express each circle point as a convex combination of neighboring vertices and the origin, replacing the origin by the vertex mean. Rotational symmetry gives equal integrated vertex weights. Apply convexity and fold the quadrants. The paired expression is even and convex in the horizontal displacement, hence increases with its magnitude.
+
+\heading{Latitude and Alice's direction}
+For each pair \((z,y)\) and \((t,h)\) take a polygonal chain with nonnegative coordinates and increasing first coordinate from 0 to 1. For successive vertices \((x,y),(x',y')\), verify
+\[
+ (x'-x)^2+(y'-y)^2\le (x'y-xy')^2. \tag{9}
+\]
+The supporting line has distance at least one from the origin. Thus at a given first coordinate the edge lies above the quarter circle. In either pair separately, (8) is convex and nondecreasing in the second coordinate. Interpolate the upper values along each latitude edge and integrate in uniform \(z\) by the trapezoid rule. Apply the same convexity to the resulting sum in \((t,h)\). It suffices to test its values at the direction vertices.
+
+\proofs{\src{Tariff}{43}{fee_convex}, \src{OrbitNodes}{51}{orbit_bound}, \src{SweepBound}{54}{sweep_upper}, \src{Mesh}{88}{disk_aux}, \src{LatitudeMesh}{68}{latitude_upper} and \src{AngularArea}{51}{balance_upper}.}
+
+\newpage
+\titleline{Seven exact interval certificates}
+
+\heading{Covering the bias}
+In a closed bias interval \([l,h]\) fix \(d,r>0\) with \(d^2+r^2\le1\). At each endpoint \(c\) use rational \(K,S\) satisfying
+\[
+ (K-c)d^2\le2d-c,\qquad 1-dc\le rS,\qquad S\ge0 . \tag{10}
+\]
+The affine interpolants of \(K,S\) still satisfy (10). The square \((c-d)^2\ge0\) implies \(K\le c+1/c\), while \(dc+rs\le1\) implies \(S\ge s\). By the convexity on page 5, the two endpoint tests cover every intermediate bias using the same knot and grids.
+
+\heading{The finite comparisons}
+For each knot and each direction vertex at each bias endpoint the trapezoid sum of (8) must be at most \((1-a)(1-b)-d_i^2\). One such comparison is called a row. The table counts positive-\(a\) knots, excluding the analytic initial knot. All decimals are exact.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{rcrr}
+\hline
+File number & Bias interval & Knots & Rows\\ \hline
+\striprow{7}{[0.30,0.31]}{10}{334}
+\striprow{6}{[0.31,0.32]}{10}{284}
+\striprow{5}{[0.32,0.333333]}{9}{242}
+\striprow{4}{[0.333333,0.35]}{8}{208}
+\striprow{3}{[0.35,0.375]}{7}{162}
+\striprow{2}{[0.375,0.41]}{7}{130}
+\striprow{1}{[0.41,0.50]}{6}{100}
+\hline
+& Total & 57 & 1,460\\ \hline
+\end{tabular}
+\end{center}
+For example, file 7 uses \(d=0.307\), \(r=0.951709\), with \((K,S)=(3.631600,0.953969)\) at the left and \((3.535498,0.950743)\) at the right. Its first positive knot is \((0.019,0.16513,0.002)\) with \(n=128\), 102 latitude vertices and 36 direction vertices. The final knot has \(a=0.85\), where the tail estimate applies.
+
+\heading{Integer enclosures}
+All inputs to a row use denominator \(10^6\). To enclose the cosines, start at \(C_1=0\) and use \(C_{2n}=\sqrt{2+C_n}\) for \(C_n=2\cos(\pi/(2n))\). The sequence starting at \(x_0=x_1=1\) with \(x_{i+2}=C_n x_{i+1}-x_i\) has \(x_{i+1}=\cos((2i+1)\gamma)/\cos\gamma\). Integer brackets at scale \(10^{64}\) enclose both sides of the recurrence before rounding up. The kernel checks the brackets, (9), (10), the rows and (7). Numerical search only supplied the certificate data.
+
+\proofs{\src{NodesCheck}{39}{nodes_checked}, \src{Table}{35}{table_sound}, \src{GridValid}{15}{grid_valid}, \src{IntervalProof}{44}{validate} and \src{Interval7}{17}{interval7}. The six other files follow the same scheme.}
+
+\newpage
+\titleline{The analytic part of the proof}
+
+\heading{An overlap test}
+We now prove (5) for \(1/2\le c<1\). Change the first offer to \((q_N,q_S)=(2z,0)\). Write
+\[
+ m=cq+R,\qquad R=\pp{|T|-cz}
+\]
+where the same \(R\) occurs on each copy. Thus \(2\E R=1-c\). Let \(e\) be a second probability law and \(H\ge0\) such that \(R\le e+Hq\) on both copies. For each \(0<a<1\) it suffices to find an integrable, possibly signed function \(g\), common to both copies, satisfying
+\[
+ 2\E g\ge H,\qquad ag\le R,\qquad (1-a)g\le e+Hq-R . \tag{11}
+\]
+Indeed take \(a=q(A)\). Multiply the first pointwise inequality by \(1-a\) on \(A\) and the second by \(a\) off \(A\). Adding their integrals gives
+\[
+ a(1-a)H\le R(A)+a\bigl(c-e(A)+H(1-a)\bigr).
+\]
+This is (5). For \(a=0\) use nonnegativity, and for \(a=1\) integrate \(R\le e+Hq\) off \(A\).
+
+\heading{The middle range \(1/2\le c\le31/50\)}
+Define
+\[
+ B^2=s^2+c^2z^2,\quad J=\frac{(9/10)^2+B^2}{9/5},\quad
+ V=J-cz,\qquad H=\frac{11}{10}-\frac{3c}{2}.
+\]
+Cauchy--Schwarz and the arithmetic-geometric mean give \(|T|\le B\le J\), hence \(0\le R\le V\). Begin the second law with the two densities
+\[
+             V+\pp{z-47/60}-2Hz,\qquad V.
+\]
+They are nonnegative. Indeed we need \((2H+c)z-J\le\pp{z-47/60}\). For \(z\le3/5\) the left side is negative by \(2H+c\le6/5\) and \(c\le31/50\). For larger \(z\) it decreases in \(c\), and at \(c=1/2\) it lies below the tangent \((83/90)z-131/180\) at \(z=1\). This line is below zero up to \(47/60\) and below \(z-47/60\) thereafter.
+
+The total mass is
+\[
+  2\,\frac{81/100+1-2c^2/3}{9/5}-c+\frac{(13/60)^2}{2}-H\ \le\ 1 ,
+\]
+by substitution at \(1/2\) and monotonicity. Add any missing mass to obtain a probability law \(e\). Then \(e+Hq\ge V\). Page 8 constructs \(g\) with the stronger upper bound \((1-a)g\le V-R\).
+
+\proofs{\src{Tilted}{16}{tilted_cut}, \src{Room}{43}{room_envelope}, \src{BudgetCaps}{17}{deduction_le}, \src{BudgetCaps}{47}{total_budget} and \src{AnalyticRange}{16}{offer_wedge}.}
+
+\newpage
+\titleline{Overlap of the two steered axes}
+
+Put \(v=c|u_z|\), \(t=\sqrt{1-v^2}\), and \(r=\sqrt{(c^2-v^2)/(1-v^2)}\). The axes \(w_+\) and \(-w_-\) from page 3 have dot product \(1-2r^2\), so their angle is \(2\arcsin r\). Write
+\[
+ F=\begin{cases}0.69& c\le0.58,\\0.71& c>0.58,\end{cases}
+ \qquad k=1-Fr,\qquad \eta=\min(1-v,st).
+\]
+We use \(2\arcsin r/\pi\le Fr\) and \(H\le k^2\eta\). Here are the scalar checks.
+
+\lead{Angle.} The ratio \(\arcsin r/r\) increases, and \(0\le r\le c\). At the two right endpoints \(b=0.58,0.62\), respectively, \(\sin(Fb\pi/2)\ge b\) follows from \(x-x^3/6\le\sin x\) at \(x=3.14Fb/2\). The case \(r=0\) is immediate.
+
+\lead{Rate.} For the two values of \(F\) take \(L=0.724,0.712\), respectively. Completing squares gives
+\[
+ L\le (1-Fr)^2+\tfrac54 r^2,\qquad
+ H(1+v)+\tfrac54(c^2-v^2)\le L(1-v^2).
+\]
+For the second inequality use \(H+5c^2/4\le53/80\), \(H\le0.35,0.23\) respectively, and minimize the remaining quadratic in \(v\). Thus \(H\le k^2(1-v)\). Also \(H\le s(1-Fc)^2\), by using the lower bounds \(0.82,0.80,0.78\) for \(s\) on the subintervals cut at \(0.55,0.58\) and expanding at each left endpoint with the corresponding \(F\). Since \((1-Fx)^2/(1-x^2)\) decreases for \(0\le x\le c<F\), we get \((1-Fc)^2\le k^2 t^2\le k^2 t\). This proves both bounds.
+
+\heading{Clipping the projections}
+Let \(C_b\) be the smaller absolute projection on these two axes, capped at \(b\), when their signs agree, and zero otherwise. Then \((1-v)C_b\le R\), by multiplying the two projections by \(1\pm c u_z\) and taking their smaller magnitude on agreement. Also \(2\E C_b\ge 2kb-b^2\) for \(0\le b\le1\). Indeed twice \(C_b\) is the sum of the two absolute clipped values minus their absolute difference. Each mean magnitude is \(b-b^2/2\). Integrate disagreement of the two threshold tests from \(-b\) to \(b\). At each threshold its probability is at most the angle divided by \(\pi\), since each circular slice about the rotation axis compares two equal arcs shifted by that angle.
+
+Take \(w,X\) as on page 4. Set
+\[
+ g=\frac{\eta}{a}C_{ak}-\frac{\eta}{1-a}\pp{X-1+(1-a)k}.
+\]
+The cap average gives \(2\E g\ge\eta k^2\) and clearly \(ag\le R\). If \(R=0\), then \(g\le0\). Otherwise \((1-a)g\le\eta(1-X)\le J-|T|=V-R\), using \(st+c^2|u_z|z\le B\) and the decomposition of \(T\) on page 4. This proves (11).
+
+\proofs{\src{WedgeData}{48}{wedge_data}, \src{Tradeoff}{36}{along_rate}, \src{Tradeoff}{65}{transverse_rate}, \src{Mutual}{47}{sharedClip_total}, \src{SharedBound}{75}{shared_pointwise} and \src{Compensation}{81}{common_exists}.}
+
+\newpage
+\titleline{The upper range \(31/50<c<1\)}
+
+Use the same first law and remainder as on page 7. Retain \(B^2=s^2+c^2z^2\), and now set
+\[
+ J=\frac{p^2+B^2}{2p},\quad V=J-cz,\quad
+ H=\frac{(1-c)(14+5c)}{36(1+c)} .
+\]
+The second offer begins with \(V-2Hz\) on \(N\) and \(V\) on \(S\). These densities are nonnegative since \(J\ge B\ge z\) and \(2H\le1-c\). Their mass is
+\[
+ 2\E V-H=\frac{p^2+1-2c^2/3}{p}-c-H\le 1 .
+\]
+After clearing \(p=(1+c)/2\), the last inequality is equivalent to \(40\le61c^2+27c\), true throughout this range. Pad to a probability law as before. Again \(e+Hq\ge V\).
+
+\heading{A common function independent of the cut}
+Put \(d=(B^2-T^2)/(2s^2)\) and \(g=\pp{2Rd-R/9}\). We claim \(g\le \min(R,V-R)\). This is immediate when \(R=0\). Otherwise set \(x=R/(B-cz)\in[0,1]\). Using \(B^2-(cz)^2=s^2\) gives \(x^2\le (T^2-c^2z^2)/s^2\). Therefore \(2d\le1-x^2\). Now
+\[
+ x(1-x^2-1/9)\le 1-x \qquad (0\le x\le1),
+\]
+as is seen by minimizing \(1-17x/9+x^3\) on the interval. Multiplying by \(B-cz\) gives the upper bound \(g\le B-cz-R\le V-R\), and \(2d\le1\) gives the other bound.
+
+\heading{Integrating the common function}
+For a unit vector \(w\), symmetry and the uniform distribution of \(|w\cdot\lambda|\) give
+\[
+ \E\big[|w\cdot\lambda|\lambda\lambda^\top\big]=(I+ww^\top)/8.
+\]
+The longitudinal moment is \(1/4\) and the two transverse moments sum to \(1/4\). Hence
+\[
+ 2\E[|w\cdot\lambda|d]=
+ \frac{4s^2+c^2(1+w_z^2)-\|Du\|^2-(Du\cdot w)^2}{8s^2}.
+\]
+Use \(R=\sum_\alpha\pi_\alpha|w_\alpha\cdot\lambda|-cz\) from (4). For either \(w_\alpha\) the numerator is \(2-2c^2u_z^2\). For \(e_z\) it is \(3-c^2-(1+c^2)u_z^2\). Subtracting yields
+\[
+ 2\E[Rd]=\frac{2-3c+c^3+c(1-c)^2u_z^2}{8s^2}
+ \ge\frac{(1-c)(2+c)}{8(1+c)} .
+\]
+Thus \(2\E g\ge 4\E[Rd]-(1-c)/9\ge H\). The pointwise bounds imply (11) for every cut. This finishes the analytic range and hence the theorem.
+
+\proofs{\src{Cubic}{71}{margin_bounds}, \src{Score}{39}{reserve_total}, \src{Budget}{39}{margin_total}, \src{Budget}{58}{budget_bound}, \src{Sharpen}{88}{improved} and \src{AnalyticRange}{69}{three_quarters}.}
+
+\newpage
+\titleline{Scope and reproducibility}
+
+\heading{The endpoint and the remaining interval}
+For completeness take \(p=1/2\). Two independent uniform directions suffice. The target density on the sphere is \(2|w\cdot\lambda|\) with \(w=(u_x,-u_y,u_z)\). For \(0\le a\le1\),
+\[
+ \E\pp{2|w\cdot\lambda|-2a}=2\int_a^1(x-a)\,dx=(1-a)^2 .
+\]
+This is the positive-part test with both offers uniform and \(b=a\). It proves the known endpoint within the same model.
+
+\slab{\lead{Remaining question.} A positive answer to N18 now requires a simultaneous law for every \(1/2<p<13/20\). A negative answer is equivalent to a strict violation of (3) by a finite list of tests for one such \(p\). The number \(13/20\) is a sufficient threshold. We make no claim of optimality.}
+
+\heading{How to check the result}
+The \href{https://github.com/Kuprel/oqm-n18/tree/9082cf3fa4d707a97e18838f02d927606045b373}{proof source at commit \lean{9082cf3}} pins Lean and Mathlib to 4.33.0. Each page links to the corresponding source declarations. From the project root run
+\begin{quote}\ttfamily
+lake exe cache get\\
+./verify.sh\\
+python3 -B check\_intervals.py
+\end{quote}
+The shell script builds the library, checks axiom dependencies including private declarations, checks coverage of kernel replay and runs finite score tests. The permitted axioms are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The independent standard-library Python check reads the integer literals in the Lean files. It checks the 57 interior knots and 1,460 rows on page 6. The geometric and interpolation arguments are proved in Lean. The finite six-setting example in the source is separate from the interval theorem.
+
+\heading{References}
+{\small
+[1] B. F. Toner and D. Bacon, \href{https://doi.org/10.1103/PhysRevLett.91.187904}{Communication cost of simulating Bell correlations}, Phys. Rev. Lett. \textbf{91}, 187904 (2003).
+
+[2] M. J. Renner and M. T. Quintino, \href{https://doi.org/10.22331/q-2023-10-24-1149}{The minimal communication cost for simulating entangled qubits}, Quantum \textbf{7}, 1149 (2023). See Protocol 5 for the one-bit bound.
+
+[3] P. Sidajaya, A. D. Lim, B. Yu and V. Scarani, \href{https://doi.org/10.22331/q-2023-10-24-1150}{Neural network approach to the simulation of entangled states with one bit of communication}, Quantum \textbf{7}, 1150 (2023). This work gives numerical evidence for the full range.
+
+\lead{AI use.} Brett Kuprel directed the project. OpenAI Codex searched the literature, developed the arguments and certificates, wrote the Lean proofs, verification scripts and manuscript, and ran the checks. Independent review is pending.\par}
+
+\proofs{\src{Maximal}{114}{maximally_entangled_projective} gives the endpoint.
+\src{CertifiedRange}{15}{certified_range} covers spin tests, and \src{CertifiedRange}{43}{not_question_iff_witness} gives the finite obstruction criterion.}
+\end{document}

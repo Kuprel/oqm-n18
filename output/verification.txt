@@ -1,0 +1,1013 @@
+N18 verification record
+
+Proof revision 9082cf3fa4d707a97e18838f02d927606045b373
+Lean and Mathlib v4.33.0
+
+The first run covered all 116 modules before the file rename. The second run
+rebuilt the project and audited all declarations after the rename. It repeated
+kernel replay for the renamed module and all three direct or indirect importers.
+The other 112 modules and their project dependencies were unchanged.
+Run ./verify.sh on the current tree to repeat all checks in one pass.
+
+1. Manuscript and independent arithmetic checks on the final files
+
+$ python3 -B check_paper.py
+Checked the main statements, 48 Lean references and seven strips in N18.tex.
+Checked 57 interior knots and 1460 endpoint rows for 300000/1000000 ≤ 2p−1 ≤ 1/2.
+
+$ uv run render.py --check
+Checked all ten pages and their Lean links against a fresh build.
+
+2. Full run at 94d8d5d1f266687ec4fb23490ff407dea7203977
+
+$ ./verify.sh
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+ℹ [1944/1980] Replayed N18.OrbitSum
+info: N18/OrbitSum.lean:90:0: 'N18.Quadrature.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1945/1980] Replayed N18.Tariff
+info: N18/Tariff.lean:83:0: 'N18.Quadrature.both_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1946/1980] Replayed N18.Mesh
+info: N18/Mesh.lean:117:0: 'N18.Quadrature.disk_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1947/1980] Replayed N18.Polyline
+info: N18/Polyline.lean:61:0: 'N18.Quadrature.changes_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1948/1980] Replayed N18.DoubleBound
+info: N18/DoubleBound.lean:68:0: 'N18.Quadrature.both_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1950/1980] Replayed N18.ExactMesh
+info: N18/ExactMesh.lean:53:0: 'N18.Quadrature.Exact.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1951/1980] Replayed N18.ExactPair
+info: N18/ExactPair.lean:28:0: 'N18.Quadrature.Exact.pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1992/2061] Replayed N18.Steering
+info: N18/Steering.lean:110:0: 'N18.born_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Steering.lean:111:0: 'N18.born_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1994/2061] Replayed N18.Probes
+info: N18/Probes.lean:143:0: 'N18.Probes.bornMass_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Probes.lean:144:0: 'N18.Probes.density_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2597/2677] Replayed N18.Radial
+info: N18/Radial.lean:138:0: 'N18.Radial.product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2598/2677] Replayed N18.Coordinates
+info: N18/Coordinates.lean:123:0: 'N18.Radial.toProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2746/2878] Replayed N18.Rotation
+info: N18/Rotation.lean:78:0: 'N18.Radial.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2747/2878] Replayed N18.Latitude
+info: N18/Latitude.lean:122:0: 'N18.Radial.mixed_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Latitude.lean:123:0: 'N18.Radial.mixed_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2748/2878] Replayed N18.Mean
+info: N18/Mean.lean:86:0: 'N18.Radial.meanLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2749/2878] Replayed N18.CapPotential
+warning: N18/CapPotential.lean:24:24: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: N18/CapPotential.lean:24:36: Variable name `h'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: N18/CapPotential.lean:111:0: 'N18.Radial.potential_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2750/2878] Replayed N18.CapRotation
+info: N18/CapRotation.lean:76:0: 'N18.Radial.turnP_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2751/2878] Replayed N18.CapIntegral
+info: N18/CapIntegral.lean:98:0: 'N18.Radial.cap_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2752/2878] Replayed N18.Second
+info: N18/Second.lean:53:0: 'N18.Radial.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2779/2878] Replayed N18.Compact
+info: N18/Compact.lean:98:0: 'N18.of_finite_menus' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2780/2878] Replayed N18.Dual
+info: N18/Dual.lean:118:0: 'N18.oneBit_iff_bellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2781/2878] Replayed N18.Order
+info: N18/Order.lean:85:0: 'N18.finite_lower_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2782/2878] Replayed N18.Menus
+info: N18/Menus.lean:103:0: 'N18.of_menus' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2783/2878] Replayed N18.Offers
+info: N18/Offers.lean:128:0: 'N18.of_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2784/2878] Replayed N18.Rejection
+info: N18/Rejection.lean:123:0: 'N18.independent_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2785/2878] Replayed N18.Envelope
+info: N18/Envelope.lean:98:0: 'N18.of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2786/2878] Replayed N18.Majorant
+info: N18/Majorant.lean:73:0: 'N18.Radial.major_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Majorant.lean:74:0: 'N18.Radial.major_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2787/2878] Replayed N18.Upper
+info: N18/Upper.lean:85:0: 'N18.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2788/2878] Replayed N18.Overlap
+info: N18/Overlap.lean:84:0: 'N18.overlap_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2789/2878] Replayed N18.Torque
+info: N18/Torque.lean:107:0: 'N18.Radial.torque_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Torque.lean:108:0: 'N18.Radial.torque_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2790/2878] Replayed N18.Arc
+info: N18/Arc.lean:106:0: 'N18.Radial.span_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2791/2878] Replayed N18.ArcBound
+info: N18/ArcBound.lean:115:0: 'N18.Radial.discrepancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2792/2878] Replayed N18.Clip
+info: N18/Clip.lean:94:0: 'N18.Radial.clipped_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2793/2878] Replayed N18.Excursion
+info: N18/Excursion.lean:75:0: 'N18.Radial.excursion_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2794/2878] Replayed N18.Mutual
+info: N18/Mutual.lean:59:0: 'N18.Radial.sharedClip_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2795/2878] Replayed N18.Wedge
+warning: N18/Wedge.lean:26:60: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: N18/Wedge.lean:92:0: 'N18.Radial.wedge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Wedge.lean:93:0: 'N18.Radial.angle_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2796/2878] Replayed N18.TorqueIntegral
+info: N18/TorqueIntegral.lean:102:0: 'N18.Radial.perp_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2797/2878] Replayed N18.Bilinear
+info: N18/Bilinear.lean:111:0: 'N18.Radial.mixed_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2798/2878] Replayed N18.Defect
+info: N18/Defect.lean:112:0: 'N18.Radial.normalize_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Defect.lean:113:0: 'N18.Radial.signal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2799/2878] Replayed N18.Tradeoff
+info: N18/Tradeoff.lean:89:0: 'N18.Radial.along_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Tradeoff.lean:90:0: 'N18.Radial.transverse_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2800/2878] Replayed N18.WedgeData
+info: N18/WedgeData.lean:99:0: 'N18.Radial.wedge_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2801/2878] Replayed N18.Reserve
+info: N18/Reserve.lean:83:0: 'N18.Radial.reserve_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2802/2878] Replayed N18.SharedBound
+info: N18/SharedBound.lean:101:0: 'N18.Radial.shared_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2803/2878] Replayed N18.Room
+info: N18/Room.lean:85:0: 'N18.Radial.room_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Room.lean:86:0: 'N18.Radial.gap_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2804/2878] Replayed N18.Compensation
+info: N18/Compensation.lean:122:0: 'N18.Radial.common_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2805/2878] Replayed N18.Allocation
+info: N18/Allocation.lean:94:0: 'N18.Radial.reserve_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2806/2878] Replayed N18.Score
+info: N18/Score.lean:72:0: 'N18.Radial.reserve_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Score.lean:73:0: 'N18.Radial.avail_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2807/2878] Replayed N18.Weights
+info: N18/Weights.lean:76:0: 'N18.Radial.weight_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2808/2878] Replayed N18.LatitudeDraw
+info: N18/LatitudeDraw.lean:110:0: 'N18.Radial.draw2_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2809/2878] Replayed N18.LatitudeMesh
+info: N18/LatitudeMesh.lean:87:0: 'N18.Radial.latitude_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2810/2878] Replayed N18.Hinge
+info: N18/Hinge.lean:74:0: 'N18.hinge_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2811/2878] Replayed N18.HingeCost
+info: N18/HingeCost.lean:87:0: 'N18.Radial.paired_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2812/2878] Replayed N18.OrbitNodes
+info: N18/OrbitNodes.lean:76:0: 'N18.Quadrature.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2813/2878] Replayed N18.Horizontal
+info: N18/Horizontal.lean:93:0: 'N18.Radial.around_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2814/2878] Replayed N18.ChargePair
+info: N18/ChargePair.lean:66:0: 'N18.Radial.sweep_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2815/2878] Replayed N18.SweepBound
+info: N18/SweepBound.lean:78:0: 'N18.Radial.sweep_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2816/2878] Replayed N18.HingeTest
+info: N18/HingeTest.lean:85:0: 'N18.of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2817/2878] Replayed N18.PoleGap
+info: N18/PoleGap.lean:60:0: 'N18.Radial.pole_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2818/2878] Replayed N18.SmallTail
+info: N18/SmallTail.lean:83:0: 'N18.Radial.balance_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2819/2878] Replayed N18.HingeChord
+info: N18/HingeChord.lean:80:0: 'N18.Radial.Knot.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2820/2878] Replayed N18.Cubic
+info: N18/Cubic.lean:102:0: 'N18.Radial.margin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2821/2878] Replayed N18.Budget
+info: N18/Budget.lean:76:0: 'N18.Radial.margin_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Budget.lean:77:0: 'N18.Radial.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2822/2878] Replayed N18.Knots
+info: N18/Knots.lean:61:0: 'N18.Radial.first_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2823/2878] Replayed N18.AngularArea
+info: N18/AngularArea.lean:67:0: 'N18.Radial.balance_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2824/2878] Replayed N18.ExactSum
+info: N18/ExactSum.lean:62:0: 'N18.Quadrature.Exact.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2826/2878] Replayed N18.GridValid
+info: N18/GridValid.lean:41:0: 'N18.Quadrature.grid_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2827/2878] Replayed N18.CosBounds
+info: N18/CosBounds.lean:69:0: 'N18.Quadrature.Exact.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2828/2878] Replayed N18.NodesCheck
+info: N18/NodesCheck.lean:58:0: 'N18.Quadrature.Exact.nodes_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2832/2878] Replayed N18.Quantum
+info: N18/Quantum.lean:239:0: 'N18.Quantum.joint_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Quantum.lean:240:0: 'N18.Quantum.grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2833/2878] Replayed N18.Projective
+info: N18/Projective.lean:165:0: 'N18.Quantum.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2834/2878] Replayed N18.Sharpen
+info: N18/Sharpen.lean:103:0: 'N18.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2835/2878] Replayed N18.Tilted
+info: N18/Tilted.lean:101:0: 'N18.tilted_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2836/2878] Replayed N18.BudgetCaps
+info: N18/BudgetCaps.lean:109:0: 'N18.Radial.secondary_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/BudgetCaps.lean:110:0: 'N18.Radial.secondary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2837/2878] Replayed N18.ThreeQuarters
+info: N18/ThreeQuarters.lean:88:0: 'N18.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2838/2878] Replayed N18.CrossCuts
+info: N18/CrossCuts.lean:73:0: 'N18.crossCut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/CrossCuts.lean:74:0: 'N18.crossCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2839/2878] Replayed N18.CrossOffers
+info: N18/CrossOffers.lean:103:0: 'N18.cross_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2840/2878] Replayed N18.Cuts
+info: N18/Cuts.lean:151:0: 'N18.Cuts.suffices_for_oneBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2841/2878] Replayed N18.Range
+info: N18/Range.lean:116:0: 'N18.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2842/2878] Replayed N18.Frames
+warning: N18/Frames.lean:35:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: N18/Frames.lean:60:13: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+info: N18/Frames.lean:104:0: 'N18.Frames.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2843/2878] Replayed N18.FrameOrbit
+info: N18/FrameOrbit.lean:103:0: 'N18.Frames.first_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2844/2878] Replayed N18.Quintic
+info: N18/Quintic.lean:54:0: 'N18.Frames.hex_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2845/2878] Replayed N18.FrameHex
+info: N18/FrameHex.lean:54:0: 'N18.Frames.six_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2846/2878] Replayed N18.FrameModes
+info: N18/FrameModes.lean:94:0: 'N18.Frames.wave_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2847/2878] Replayed N18.FrameLaw
+info: N18/FrameLaw.lean:52:0: 'N18.Frames.pushpull' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2848/2878] Replayed N18.Stein
+info: N18/Stein.lean:102:0: 'N18.Frames.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2849/2878] Replayed N18.Balance
+info: N18/Balance.lean:84:0: 'N18.Frames.abs_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2850/2878] Replayed N18.FifthBound
+info: N18/FifthBound.lean:79:0: 'N18.Frames.profile_fifth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2851/2878] Replayed N18.HarmonicLift
+info: N18/HarmonicLift.lean:80:0: 'N18.Frames.mixed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2852/2878] Replayed N18.WaveGain
+info: N18/WaveGain.lean:53:0: 'N18.Frames.quartet_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2853/2878] Replayed N18.TwistSymmetry
+info: N18/TwistSymmetry.lean:77:0: 'N18.Frames.mass_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2854/2878] Replayed N18.FrameMoments
+info: N18/FrameMoments.lean:85:0: 'N18.Frames.prof_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2855/2878] Replayed N18.TwistBracket
+info: N18/TwistBracket.lean:78:0: 'N18.Frames.residual_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2856/2878] Replayed N18.TwistBlend
+info: N18/TwistBlend.lean:62:0: 'N18.Frames.short_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/TwistBlend.lean:63:0: 'N18.Frames.Blend.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2857/2878] Replayed N18.TwistCells
+warning: N18/TwistCells.lean:86:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: N18/TwistCells.lean:90:0: 'N18.Frames.lump_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2858/2878] Replayed N18.TwistTable
+info: N18/TwistTable.lean:74:0: 'N18.Frames.amount_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/TwistTable.lean:75:0: 'N18.Frames.amount_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2859/2878] Replayed N18.TwistCost
+info: N18/TwistCost.lean:82:0: 'N18.Frames.field_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2860/2878] Replayed N18.TwistPrice
+info: N18/TwistPrice.lean:84:0: 'N18.Frames.amount_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2861/2878] Replayed N18.TwistCover
+warning: N18/TwistCover.lean:29:39: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: N18/TwistCover.lean:100:0: 'N18.Frames.bornMass_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/TwistCover.lean:101:0: 'N18.Frames.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2862/2878] Replayed N18OneBit
+info: N18OneBit.lean:67:0: 'N18.BellSearch.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2863/2878] Replayed N18Six
+info: N18Six.lean:154:0: 'N18.Six.normalized' depends on axioms: [propext]
+info: N18Six.lean:155:0: 'N18.Six.same_law' depends on axioms: [propext]
+ℹ [2864/2878] Replayed N18.Table
+info: N18/Table.lean:49:0: 'N18.Quadrature.Exact.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2867/2878] Replayed N18.Interval1
+info: N18/Interval1.lean:64:0: 'N18.Quadrature.Exact.Certificate.interval1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2868/2878] Replayed N18.Interval2
+info: N18/Interval2.lean:71:0: 'N18.Quadrature.Exact.Certificate.interval2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2869/2878] Replayed N18.Interval3
+info: N18/Interval3.lean:74:0: 'N18.Quadrature.Exact.Certificate.interval3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2870/2878] Replayed N18.Interval4
+info: N18/Interval4.lean:84:0: 'N18.Quadrature.Exact.Certificate.interval4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2871/2878] Replayed N18.TwoThirds
+info: N18/TwoThirds.lean:41:0: 'N18.two_thirds_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2872/2878] Replayed N18.Interval5
+info: N18/Interval5.lean:108:0: 'N18.Quadrature.Exact.Certificate.interval5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2873/2878] Replayed N18.Interval6
+info: N18/Interval6.lean:122:0: 'N18.Quadrature.Exact.Certificate.interval6' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2874/2878] Replayed N18.Interval7
+info: N18/Interval7.lean:151:0: 'N18.Quadrature.Exact.Certificate.interval7' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2875/2878] Replayed N18.CertifiedRange
+info: N18/CertifiedRange.lean:51:0: 'N18.certified_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/CertifiedRange.lean:52:0: 'N18.certified_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/CertifiedRange.lean:53:0: 'N18.not_question_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2876/2878] Built N18.Maximal (35s)
+info: N18/Maximal.lean:117:0: 'N18.maximally_entangled_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2877/2878] Built N18 (49s)
+Build completed successfully (2878 jobs).
+def N18.Question : Prop :=
+∀ (p : ℝ), 1 / 2 < p → p < 1 → N18.OneBit p
+N18.maximally_entangled_projective : N18.Quantum.ProjectiveOneBit (1 / 2)
+N18.simulation {p : ℝ} (hp : 1 / 2 < p) (hq : p < 1) (h : 30 ≤ 41 * N18.bias p ^ 2 + 21 * N18.bias p) : N18.OneBit p
+N18.three_quarters {p : ℝ} (h : 3 / 4 ≤ p) (hq : p < 1) : N18.OneBit p
+N18.certified_range {p : ℝ} (h : 13 / 20 ≤ p) (hq : p < 1) : N18.OneBit p
+N18.certified_projective {p : ℝ} (h : 13 / 20 ≤ p) (hq : p < 1) : N18.Quantum.ProjectiveOneBit p
+N18.two_thirds_projective {p : ℝ} (h : 2 / 3 ≤ p) (hq : p < 1) : N18.Quantum.ProjectiveOneBit p
+N18.question_iff_remaining : N18.Question ↔ ∀ (p : ℝ), 1 / 2 < p → p < 13 / 20 → N18.OneBit p
+N18.not_question_iff_witness :
+  ¬N18.Question ↔
+    ∃ p,
+      1 / 2 < p ∧
+        p < 13 / 20 ∧ ∃ ι x t w L, (∀ (ω : N18.Plan), ∑ i, w i * N18.vertex t ω i ≤ L) ∧ L < ∑ i, w i * (t i).target p
+'N18.certified_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.certified_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.two_thirds_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.question_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.not_question_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.oneBit_iff_bellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.Quantum.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.maximally_entangled_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.BellSearch.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.Six.normalized' depends on axioms: [propext]
+'N18.Six.same_law' depends on axioms: [propext]
+auditing N18.OrbitSum
+auditing N18.Tariff
+auditing N18.Mesh
+auditing N18.Polyline
+auditing N18.DoubleBound
+auditing N18.ExactCost
+auditing N18.ExactMesh
+auditing N18.ExactPair
+auditing N18.Problem
+auditing N18.Steering
+auditing N18.Probes
+auditing N18.Radial
+auditing N18.Coordinates
+auditing N18.Rotation
+auditing N18.Latitude
+auditing N18.Mean
+auditing N18.CapPotential
+auditing N18.CapRotation
+auditing N18.CapIntegral
+auditing N18.Second
+auditing N18.Compact
+auditing N18.Dual
+auditing N18.Order
+auditing N18.Menus
+auditing N18.Offers
+auditing N18.Rejection
+auditing N18.Envelope
+auditing N18.Majorant
+auditing N18.Upper
+auditing N18.Overlap
+auditing N18.Torque
+auditing N18.Arc
+auditing N18.ArcBound
+auditing N18.Clip
+auditing N18.Excursion
+auditing N18.Mutual
+auditing N18.Wedge
+auditing N18.TorqueIntegral
+auditing N18.Bilinear
+auditing N18.Defect
+auditing N18.Tradeoff
+auditing N18.WedgeData
+auditing N18.Reserve
+auditing N18.SharedBound
+auditing N18.Room
+auditing N18.Compensation
+auditing N18.Allocation
+auditing N18.Score
+auditing N18.Weights
+auditing N18.LatitudeDraw
+auditing N18.LatitudeMesh
+auditing N18.Hinge
+auditing N18.HingeCost
+auditing N18.OrbitNodes
+auditing N18.Horizontal
+auditing N18.ChargePair
+auditing N18.SweepBound
+auditing N18.HingeTest
+auditing N18.PoleGap
+auditing N18.SmallTail
+auditing N18.HingeChord
+auditing N18.Cubic
+auditing N18.Budget
+auditing N18.Knots
+auditing N18.AngularArea
+auditing N18.ExactSum
+auditing N18.IntervalGrid
+auditing N18.GridValid
+auditing N18.Table
+auditing N18.CosBounds
+auditing N18.NodesCheck
+auditing N18.IntervalProof
+auditing N18.CertificateData
+auditing N18.Interval1
+auditing N18.Interval2
+auditing N18.Interval3
+auditing N18.Interval4
+auditing N18.Quantum
+auditing N18.Projective
+auditing N18.Sharpen
+auditing N18.Tilted
+auditing N18.BudgetCaps
+auditing N18.ThreeQuarters
+auditing N18.TwoThirds
+auditing N18.Interval5
+auditing N18.Interval6
+auditing N18.Interval7
+auditing N18.CertifiedRange
+auditing N18.CrossCuts
+auditing N18.CrossOffers
+auditing N18.Cuts
+auditing N18.Maximal
+auditing N18.Range
+auditing N18.Frames
+auditing N18.FrameOrbit
+auditing N18.Quintic
+auditing N18.FrameHex
+auditing N18.FrameModes
+auditing N18.FrameLaw
+auditing N18.Stein
+auditing N18.Balance
+auditing N18.FifthBound
+auditing N18.HarmonicLift
+auditing N18.WaveGain
+auditing N18.TwistSymmetry
+auditing N18.FrameMoments
+auditing N18.TwistBracket
+auditing N18.TwistBlend
+auditing N18.TwistCells
+auditing N18.TwistTable
+auditing N18.TwistCost
+auditing N18.TwistPrice
+auditing N18.TwistCover
+auditing N18OneBit
+auditing N18Six
+auditing N18
+Checked 2355 declarations, including 1703 theorems.
+replaying N18Six
+replaying N18OneBit
+replaying N18
+replaying N18.TorqueIntegral
+replaying N18.Overlap
+replaying N18.Score
+replaying N18.Interval2
+replaying N18.Arc
+replaying N18.Menus
+replaying N18.ExactMesh
+replaying N18.Maximal
+replaying N18.Dual
+replaying N18.CosBounds
+replaying N18.PoleGap
+replaying N18.Second
+replaying N18.Wedge
+replaying N18.HarmonicLift
+replaying N18.Cubic
+replaying N18.Defect
+replaying N18.BudgetCaps
+replaying N18.Interval4
+replaying N18.Mesh
+replaying N18.TwistCost
+replaying N18.Interval6
+replaying N18.Bilinear
+replaying N18.Tradeoff
+replaying N18.CrossCuts
+replaying N18.ExactPair
+replaying N18.Majorant
+replaying N18.ExactSum
+replaying N18.Interval1
+replaying N18.ChargePair
+replaying N18.Excursion
+replaying N18.GridValid
+replaying N18.WaveGain
+replaying N18.CapRotation
+replaying N18.Range
+replaying N18.Table
+replaying N18.Problem
+replaying N18.Room
+replaying N18.Torque
+replaying N18.Mean
+replaying N18.Horizontal
+replaying N18.FrameOrbit
+replaying N18.Balance
+replaying N18.Rejection
+replaying N18.TwoThirds
+replaying N18.LatitudeMesh
+replaying N18.Interval3
+replaying N18.CapIntegral
+replaying N18.HingeCost
+replaying N18.DoubleBound
+replaying N18.Allocation
+replaying N18.Hinge
+replaying N18.Interval7
+replaying N18.SweepBound
+replaying N18.TwistBracket
+replaying N18.OrbitNodes
+replaying N18.Order
+replaying N18.Interval5
+replaying N18.Upper
+replaying N18.SharedBound
+replaying N18.FrameModes
+replaying N18.Radial
+replaying N18.Tilted
+replaying N18.SmallTail
+replaying N18.Quantum
+replaying N18.Mutual
+replaying N18.Frames
+replaying N18.AngularArea
+replaying N18.Clip
+replaying N18.Weights
+replaying N18.Rotation
+replaying N18.Budget
+replaying N18.TwistPrice
+replaying N18.Knots
+replaying N18.Offers
+replaying N18.FrameLaw
+replaying N18.Steering
+replaying N18.HingeChord
+replaying N18.TwistTable
+replaying N18.FrameHex
+replaying N18.CertifiedRange
+replaying N18.CrossOffers
+replaying N18.OrbitSum
+replaying N18.Reserve
+replaying N18.CapPotential
+replaying N18.HingeTest
+replaying N18.Compact
+replaying N18.Projective
+replaying N18.ThreeQuarters
+replaying N18.CertificateData
+replaying N18.Sharpen
+replaying N18.NodesCheck
+replaying N18.TwistCover
+replaying N18.TwistSymmetry
+replaying N18.Coordinates
+replaying N18.FifthBound
+replaying N18.Cuts
+replaying N18.Probes
+replaying N18.TwistCells
+replaying N18.Tariff
+replaying N18.Compensation
+replaying N18.TwistBlend
+replaying N18.ExactCost
+replaying N18.Latitude
+replaying N18.ArcBound
+replaying N18.FrameMoments
+replaying N18.IntervalProof
+replaying N18.LatitudeDraw
+replaying N18.Quintic
+replaying N18.Polyline
+replaying N18.WedgeData
+replaying N18.Stein
+replaying N18.Envelope
+replaying N18.IntervalGrid
+Axiom audit and kernel replay passed for all 116 N18 modules.
+CHSH at p=4/5   local 2   quantum 64/25   one bit 4
+24 independent enumerations agree on asymmetric 3-by-4 tests.
+
+3. Rename and import updates at 9082cf3fa4d707a97e18838f02d927606045b373
+
+$ git diff --stat 94d8d5d 9082cf3
+ N18.lean                                       | 2 +-
+ N18/{ThreeQuarters.lean => AnalyticRange.lean} | 0
+ N18/TwoThirds.lean                             | 2 +-
+ 3 files changed, 2 insertions(+), 2 deletions(-)
+
+$ export LEAN_NUM_THREADS=2
+$ lake env lean --version
+$ lake build N18
+$ lake env lean Audit.lean
+$ lake env lean N18.lean
+$ lake env leanchecker -v N18.AnalyticRange N18.TwoThirds N18.CertifiedRange
+$ python3 -B n18.py
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+ℹ [1944/2026] Replayed N18.OrbitSum
+info: N18/OrbitSum.lean:90:0: 'N18.Quadrature.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1945/2026] Replayed N18.Tariff
+info: N18/Tariff.lean:83:0: 'N18.Quadrature.both_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1946/2026] Replayed N18.Mesh
+info: N18/Mesh.lean:117:0: 'N18.Quadrature.disk_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1947/2026] Replayed N18.Polyline
+info: N18/Polyline.lean:61:0: 'N18.Quadrature.changes_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1948/2026] Replayed N18.DoubleBound
+info: N18/DoubleBound.lean:68:0: 'N18.Quadrature.both_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1950/2026] Replayed N18.ExactMesh
+info: N18/ExactMesh.lean:53:0: 'N18.Quadrature.Exact.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1951/2026] Replayed N18.ExactPair
+info: N18/ExactPair.lean:28:0: 'N18.Quadrature.Exact.pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2019/2125] Replayed N18.Steering
+info: N18/Steering.lean:110:0: 'N18.born_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Steering.lean:111:0: 'N18.born_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2020/2125] Replayed N18.Probes
+info: N18/Probes.lean:143:0: 'N18.Probes.bornMass_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Probes.lean:144:0: 'N18.Probes.density_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2592/2665] Replayed N18.Radial
+info: N18/Radial.lean:138:0: 'N18.Radial.product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2593/2665] Replayed N18.Coordinates
+info: N18/Coordinates.lean:123:0: 'N18.Radial.toProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2736/2762] Replayed N18.Rotation
+info: N18/Rotation.lean:78:0: 'N18.Radial.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2737/2762] Replayed N18.Latitude
+info: N18/Latitude.lean:122:0: 'N18.Radial.mixed_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Latitude.lean:123:0: 'N18.Radial.mixed_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2756/2878] Replayed N18.Mean
+info: N18/Mean.lean:86:0: 'N18.Radial.meanLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2757/2878] Replayed N18.CapPotential
+warning: N18/CapPotential.lean:24:24: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: N18/CapPotential.lean:24:36: Variable name `h'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: N18/CapPotential.lean:111:0: 'N18.Radial.potential_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2758/2878] Replayed N18.CapRotation
+info: N18/CapRotation.lean:76:0: 'N18.Radial.turnP_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2759/2878] Replayed N18.CapIntegral
+info: N18/CapIntegral.lean:98:0: 'N18.Radial.cap_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2760/2878] Replayed N18.Second
+info: N18/Second.lean:53:0: 'N18.Radial.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2779/2878] Replayed N18.Compact
+info: N18/Compact.lean:98:0: 'N18.of_finite_menus' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2780/2878] Replayed N18.Dual
+info: N18/Dual.lean:118:0: 'N18.oneBit_iff_bellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2781/2878] Replayed N18.Order
+info: N18/Order.lean:85:0: 'N18.finite_lower_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2782/2878] Replayed N18.Menus
+info: N18/Menus.lean:103:0: 'N18.of_menus' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2783/2878] Replayed N18.Offers
+info: N18/Offers.lean:128:0: 'N18.of_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2784/2878] Replayed N18.Rejection
+info: N18/Rejection.lean:123:0: 'N18.independent_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2785/2878] Replayed N18.Envelope
+info: N18/Envelope.lean:98:0: 'N18.of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2786/2878] Replayed N18.Majorant
+info: N18/Majorant.lean:73:0: 'N18.Radial.major_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Majorant.lean:74:0: 'N18.Radial.major_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2787/2878] Replayed N18.Upper
+info: N18/Upper.lean:85:0: 'N18.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2788/2878] Replayed N18.Overlap
+info: N18/Overlap.lean:84:0: 'N18.overlap_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2789/2878] Replayed N18.Torque
+info: N18/Torque.lean:107:0: 'N18.Radial.torque_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Torque.lean:108:0: 'N18.Radial.torque_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2790/2878] Replayed N18.Arc
+info: N18/Arc.lean:106:0: 'N18.Radial.span_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2791/2878] Replayed N18.ArcBound
+info: N18/ArcBound.lean:115:0: 'N18.Radial.discrepancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2792/2878] Replayed N18.Clip
+info: N18/Clip.lean:94:0: 'N18.Radial.clipped_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2793/2878] Replayed N18.Excursion
+info: N18/Excursion.lean:75:0: 'N18.Radial.excursion_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2794/2878] Replayed N18.Mutual
+info: N18/Mutual.lean:59:0: 'N18.Radial.sharedClip_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2795/2878] Replayed N18.Wedge
+warning: N18/Wedge.lean:26:60: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: N18/Wedge.lean:92:0: 'N18.Radial.wedge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Wedge.lean:93:0: 'N18.Radial.angle_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2796/2878] Replayed N18.TorqueIntegral
+info: N18/TorqueIntegral.lean:102:0: 'N18.Radial.perp_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2797/2878] Replayed N18.Bilinear
+info: N18/Bilinear.lean:111:0: 'N18.Radial.mixed_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2798/2878] Replayed N18.Defect
+info: N18/Defect.lean:112:0: 'N18.Radial.normalize_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Defect.lean:113:0: 'N18.Radial.signal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2799/2878] Replayed N18.Tradeoff
+info: N18/Tradeoff.lean:89:0: 'N18.Radial.along_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Tradeoff.lean:90:0: 'N18.Radial.transverse_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2800/2878] Replayed N18.WedgeData
+info: N18/WedgeData.lean:99:0: 'N18.Radial.wedge_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2801/2878] Replayed N18.Reserve
+info: N18/Reserve.lean:83:0: 'N18.Radial.reserve_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2802/2878] Replayed N18.SharedBound
+info: N18/SharedBound.lean:101:0: 'N18.Radial.shared_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2803/2878] Replayed N18.Room
+info: N18/Room.lean:85:0: 'N18.Radial.room_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Room.lean:86:0: 'N18.Radial.gap_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2804/2878] Replayed N18.Compensation
+info: N18/Compensation.lean:122:0: 'N18.Radial.common_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2805/2878] Replayed N18.Allocation
+info: N18/Allocation.lean:94:0: 'N18.Radial.reserve_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2806/2878] Replayed N18.Score
+info: N18/Score.lean:72:0: 'N18.Radial.reserve_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Score.lean:73:0: 'N18.Radial.avail_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2807/2878] Replayed N18.Weights
+info: N18/Weights.lean:76:0: 'N18.Radial.weight_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2808/2878] Replayed N18.LatitudeDraw
+info: N18/LatitudeDraw.lean:110:0: 'N18.Radial.draw2_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2809/2878] Replayed N18.LatitudeMesh
+info: N18/LatitudeMesh.lean:87:0: 'N18.Radial.latitude_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2810/2878] Replayed N18.Hinge
+info: N18/Hinge.lean:74:0: 'N18.hinge_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2811/2878] Replayed N18.HingeCost
+info: N18/HingeCost.lean:87:0: 'N18.Radial.paired_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2812/2878] Replayed N18.OrbitNodes
+info: N18/OrbitNodes.lean:76:0: 'N18.Quadrature.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2813/2878] Replayed N18.Horizontal
+info: N18/Horizontal.lean:93:0: 'N18.Radial.around_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2814/2878] Replayed N18.ChargePair
+info: N18/ChargePair.lean:66:0: 'N18.Radial.sweep_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2815/2878] Replayed N18.SweepBound
+info: N18/SweepBound.lean:78:0: 'N18.Radial.sweep_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2816/2878] Replayed N18.HingeTest
+info: N18/HingeTest.lean:85:0: 'N18.of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2817/2878] Replayed N18.PoleGap
+info: N18/PoleGap.lean:60:0: 'N18.Radial.pole_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2818/2878] Replayed N18.SmallTail
+info: N18/SmallTail.lean:83:0: 'N18.Radial.balance_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2819/2878] Replayed N18.HingeChord
+info: N18/HingeChord.lean:80:0: 'N18.Radial.Knot.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2820/2878] Replayed N18.Cubic
+info: N18/Cubic.lean:102:0: 'N18.Radial.margin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2821/2878] Replayed N18.Budget
+info: N18/Budget.lean:76:0: 'N18.Radial.margin_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Budget.lean:77:0: 'N18.Radial.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2822/2878] Replayed N18.Knots
+info: N18/Knots.lean:61:0: 'N18.Radial.first_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2823/2878] Replayed N18.AngularArea
+info: N18/AngularArea.lean:67:0: 'N18.Radial.balance_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2824/2878] Replayed N18.ExactSum
+info: N18/ExactSum.lean:62:0: 'N18.Quadrature.Exact.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2826/2878] Replayed N18.GridValid
+info: N18/GridValid.lean:41:0: 'N18.Quadrature.grid_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2827/2878] Replayed N18.Table
+info: N18/Table.lean:49:0: 'N18.Quadrature.Exact.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2828/2878] Replayed N18.CosBounds
+info: N18/CosBounds.lean:69:0: 'N18.Quadrature.Exact.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2829/2878] Replayed N18.NodesCheck
+info: N18/NodesCheck.lean:58:0: 'N18.Quadrature.Exact.nodes_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2832/2878] Replayed N18.Interval1
+info: N18/Interval1.lean:64:0: 'N18.Quadrature.Exact.Certificate.interval1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2833/2878] Replayed N18.Interval2
+info: N18/Interval2.lean:71:0: 'N18.Quadrature.Exact.Certificate.interval2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2834/2878] Replayed N18.Interval3
+info: N18/Interval3.lean:74:0: 'N18.Quadrature.Exact.Certificate.interval3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2835/2878] Replayed N18.Interval4
+info: N18/Interval4.lean:84:0: 'N18.Quadrature.Exact.Certificate.interval4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2839/2878] Replayed N18.Quantum
+info: N18/Quantum.lean:239:0: 'N18.Quantum.joint_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/Quantum.lean:240:0: 'N18.Quantum.grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2840/2878] Replayed N18.Projective
+info: N18/Projective.lean:165:0: 'N18.Quantum.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2841/2878] Replayed N18.Sharpen
+info: N18/Sharpen.lean:103:0: 'N18.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2842/2878] Replayed N18.Tilted
+info: N18/Tilted.lean:101:0: 'N18.tilted_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2843/2878] Replayed N18.BudgetCaps
+info: N18/BudgetCaps.lean:109:0: 'N18.Radial.secondary_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/BudgetCaps.lean:110:0: 'N18.Radial.secondary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2844/2878] Replayed N18.Interval5
+info: N18/Interval5.lean:108:0: 'N18.Quadrature.Exact.Certificate.interval5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2845/2878] Replayed N18.Interval6
+info: N18/Interval6.lean:122:0: 'N18.Quadrature.Exact.Certificate.interval6' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2846/2878] Replayed N18.Interval7
+info: N18/Interval7.lean:151:0: 'N18.Quadrature.Exact.Certificate.interval7' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2847/2878] Replayed N18.CrossCuts
+info: N18/CrossCuts.lean:73:0: 'N18.crossCut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/CrossCuts.lean:74:0: 'N18.crossCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2848/2878] Replayed N18.CrossOffers
+info: N18/CrossOffers.lean:103:0: 'N18.cross_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2849/2878] Replayed N18.Cuts
+info: N18/Cuts.lean:151:0: 'N18.Cuts.suffices_for_oneBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2850/2878] Replayed N18.Maximal
+info: N18/Maximal.lean:117:0: 'N18.maximally_entangled_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2851/2878] Replayed N18.Range
+info: N18/Range.lean:116:0: 'N18.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2852/2878] Replayed N18.Frames
+warning: N18/Frames.lean:35:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: N18/Frames.lean:60:13: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+info: N18/Frames.lean:104:0: 'N18.Frames.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2853/2878] Replayed N18.FrameOrbit
+info: N18/FrameOrbit.lean:103:0: 'N18.Frames.first_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2854/2878] Replayed N18.Quintic
+info: N18/Quintic.lean:54:0: 'N18.Frames.hex_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2855/2878] Replayed N18.FrameHex
+info: N18/FrameHex.lean:54:0: 'N18.Frames.six_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2856/2878] Replayed N18.FrameModes
+info: N18/FrameModes.lean:94:0: 'N18.Frames.wave_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2857/2878] Replayed N18.FrameLaw
+info: N18/FrameLaw.lean:52:0: 'N18.Frames.pushpull' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2858/2878] Replayed N18.Stein
+info: N18/Stein.lean:102:0: 'N18.Frames.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2859/2878] Replayed N18.Balance
+info: N18/Balance.lean:84:0: 'N18.Frames.abs_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2860/2878] Replayed N18.FifthBound
+info: N18/FifthBound.lean:79:0: 'N18.Frames.profile_fifth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2861/2878] Replayed N18.HarmonicLift
+info: N18/HarmonicLift.lean:80:0: 'N18.Frames.mixed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2862/2878] Replayed N18.WaveGain
+info: N18/WaveGain.lean:53:0: 'N18.Frames.quartet_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2863/2878] Replayed N18.TwistSymmetry
+info: N18/TwistSymmetry.lean:77:0: 'N18.Frames.mass_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2864/2878] Replayed N18.FrameMoments
+info: N18/FrameMoments.lean:85:0: 'N18.Frames.prof_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2865/2878] Replayed N18.TwistBracket
+info: N18/TwistBracket.lean:78:0: 'N18.Frames.residual_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2866/2878] Replayed N18.TwistBlend
+info: N18/TwistBlend.lean:62:0: 'N18.Frames.short_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/TwistBlend.lean:63:0: 'N18.Frames.Blend.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2867/2878] Replayed N18.TwistCells
+warning: N18/TwistCells.lean:86:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: N18/TwistCells.lean:90:0: 'N18.Frames.lump_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2868/2878] Replayed N18.TwistTable
+info: N18/TwistTable.lean:74:0: 'N18.Frames.amount_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/TwistTable.lean:75:0: 'N18.Frames.amount_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2869/2878] Replayed N18.TwistCost
+info: N18/TwistCost.lean:82:0: 'N18.Frames.field_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2870/2878] Replayed N18.TwistPrice
+info: N18/TwistPrice.lean:84:0: 'N18.Frames.amount_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2871/2878] Replayed N18.TwistCover
+warning: N18/TwistCover.lean:29:39: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: N18/TwistCover.lean:100:0: 'N18.Frames.bornMass_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/TwistCover.lean:101:0: 'N18.Frames.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2872/2878] Replayed N18OneBit
+info: N18OneBit.lean:67:0: 'N18.BellSearch.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2873/2878] Replayed N18Six
+info: N18Six.lean:154:0: 'N18.Six.normalized' depends on axioms: [propext]
+info: N18Six.lean:155:0: 'N18.Six.same_law' depends on axioms: [propext]
+ℹ [2874/2878] Built N18.AnalyticRange (8.5s)
+info: N18/AnalyticRange.lean:88:0: 'N18.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2875/2878] Built N18.TwoThirds (3.2s)
+info: N18/TwoThirds.lean:41:0: 'N18.two_thirds_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2876/2878] Built N18.CertifiedRange (3.3s)
+info: N18/CertifiedRange.lean:51:0: 'N18.certified_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/CertifiedRange.lean:52:0: 'N18.certified_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N18/CertifiedRange.lean:53:0: 'N18.not_question_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2877/2878] Built N18 (3.2s)
+Build completed successfully (2878 jobs).
+def N18.Question : Prop :=
+∀ (p : ℝ), 1 / 2 < p → p < 1 → N18.OneBit p
+N18.maximally_entangled_projective : N18.Quantum.ProjectiveOneBit (1 / 2)
+N18.simulation {p : ℝ} (hp : 1 / 2 < p) (hq : p < 1) (h : 30 ≤ 41 * N18.bias p ^ 2 + 21 * N18.bias p) : N18.OneBit p
+N18.three_quarters {p : ℝ} (h : 3 / 4 ≤ p) (hq : p < 1) : N18.OneBit p
+N18.certified_range {p : ℝ} (h : 13 / 20 ≤ p) (hq : p < 1) : N18.OneBit p
+N18.certified_projective {p : ℝ} (h : 13 / 20 ≤ p) (hq : p < 1) : N18.Quantum.ProjectiveOneBit p
+N18.two_thirds_projective {p : ℝ} (h : 2 / 3 ≤ p) (hq : p < 1) : N18.Quantum.ProjectiveOneBit p
+N18.question_iff_remaining : N18.Question ↔ ∀ (p : ℝ), 1 / 2 < p → p < 13 / 20 → N18.OneBit p
+N18.not_question_iff_witness :
+  ¬N18.Question ↔
+    ∃ p,
+      1 / 2 < p ∧
+        p < 13 / 20 ∧ ∃ ι x t w L, (∀ (ω : N18.Plan), ∑ i, w i * N18.vertex t ω i ≤ L) ∧ L < ∑ i, w i * (t i).target p
+'N18.certified_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.certified_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.two_thirds_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.question_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.not_question_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.oneBit_iff_bellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.Quantum.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.maximally_entangled_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.BellSearch.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.Six.normalized' depends on axioms: [propext]
+'N18.Six.same_law' depends on axioms: [propext]
+auditing N18.OrbitSum
+auditing N18.Tariff
+auditing N18.Mesh
+auditing N18.Polyline
+auditing N18.DoubleBound
+auditing N18.ExactCost
+auditing N18.ExactMesh
+auditing N18.ExactPair
+auditing N18.Problem
+auditing N18.Steering
+auditing N18.Probes
+auditing N18.Radial
+auditing N18.Coordinates
+auditing N18.Rotation
+auditing N18.Latitude
+auditing N18.Mean
+auditing N18.CapPotential
+auditing N18.CapRotation
+auditing N18.CapIntegral
+auditing N18.Second
+auditing N18.Compact
+auditing N18.Dual
+auditing N18.Order
+auditing N18.Menus
+auditing N18.Offers
+auditing N18.Rejection
+auditing N18.Envelope
+auditing N18.Majorant
+auditing N18.Upper
+auditing N18.Overlap
+auditing N18.Torque
+auditing N18.Arc
+auditing N18.ArcBound
+auditing N18.Clip
+auditing N18.Excursion
+auditing N18.Mutual
+auditing N18.Wedge
+auditing N18.TorqueIntegral
+auditing N18.Bilinear
+auditing N18.Defect
+auditing N18.Tradeoff
+auditing N18.WedgeData
+auditing N18.Reserve
+auditing N18.SharedBound
+auditing N18.Room
+auditing N18.Compensation
+auditing N18.Allocation
+auditing N18.Score
+auditing N18.Weights
+auditing N18.LatitudeDraw
+auditing N18.LatitudeMesh
+auditing N18.Hinge
+auditing N18.HingeCost
+auditing N18.OrbitNodes
+auditing N18.Horizontal
+auditing N18.ChargePair
+auditing N18.SweepBound
+auditing N18.HingeTest
+auditing N18.PoleGap
+auditing N18.SmallTail
+auditing N18.HingeChord
+auditing N18.Cubic
+auditing N18.Budget
+auditing N18.Knots
+auditing N18.AngularArea
+auditing N18.ExactSum
+auditing N18.IntervalGrid
+auditing N18.GridValid
+auditing N18.Table
+auditing N18.CosBounds
+auditing N18.NodesCheck
+auditing N18.IntervalProof
+auditing N18.CertificateData
+auditing N18.Interval1
+auditing N18.Interval2
+auditing N18.Interval3
+auditing N18.Interval4
+auditing N18.Quantum
+auditing N18.Projective
+auditing N18.Sharpen
+auditing N18.Tilted
+auditing N18.BudgetCaps
+auditing N18.AnalyticRange
+auditing N18.TwoThirds
+auditing N18.Interval5
+auditing N18.Interval6
+auditing N18.Interval7
+auditing N18.CertifiedRange
+auditing N18.CrossCuts
+auditing N18.CrossOffers
+auditing N18.Cuts
+auditing N18.Maximal
+auditing N18.Range
+auditing N18.Frames
+auditing N18.FrameOrbit
+auditing N18.Quintic
+auditing N18.FrameHex
+auditing N18.FrameModes
+auditing N18.FrameLaw
+auditing N18.Stein
+auditing N18.Balance
+auditing N18.FifthBound
+auditing N18.HarmonicLift
+auditing N18.WaveGain
+auditing N18.TwistSymmetry
+auditing N18.FrameMoments
+auditing N18.TwistBracket
+auditing N18.TwistBlend
+auditing N18.TwistCells
+auditing N18.TwistTable
+auditing N18.TwistCost
+auditing N18.TwistPrice
+auditing N18.TwistCover
+auditing N18OneBit
+auditing N18Six
+auditing N18
+Checked 2355 declarations, including 1703 theorems.
+replaying N18.CertifiedRange
+replaying N18.TwoThirds
+replaying N18.AnalyticRange
+CHSH at p=4/5   local 2   quantum 64/25   one bit 4
+24 independent enumerations agree on asymmetric 3-by-4 tests.
+
+The N18 root contains only imports and a module comment. To replay that
+module alone the following temporary file calls LeanChecker directly.
+
+$ cat ReplayRoot.lean
+import LeanChecker
+
+-- The CLI treats N18 as a prefix. Use its module replay operation for just the root.
+#eval show IO Unit from do
+  replayFromImports `N18
+  IO.println "Replayed the N18 root module using replayFromImports from LeanChecker."
+
+$ lake env lean ReplayRoot.lean
+Replayed the N18 root module using replayFromImports from LeanChecker.
